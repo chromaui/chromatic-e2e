@@ -16,7 +16,8 @@
     "./utils/rrweb-snapshot": "./src/utils/rrweb-snapshot.ts"
   },
   "scripts": {
-    "test:unit": "pnpm --filter @chromaui/chromatic-e2e run test:unit --project Shared"
+    "test:unit": "pnpm --filter @chromaui/chromatic-e2e run test:unit --project Shared",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "rrweb-snapshot": "2.2.2"

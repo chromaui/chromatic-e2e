@@ -42,7 +42,6 @@ jobs:
           pnpm publint
 
       - name: Run Typecheck
-        continue-on-error: true # TODO: Remove
         run: pnpm typecheck
 
       # System dependencies are needed for additional browsers that Vitest unit tests use.

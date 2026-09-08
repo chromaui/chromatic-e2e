@@ -1,5 +1,5 @@
 import { takeSnapshot as takeChromaticSnapshot } from "./takeSnapshot";
-import { CypressSnapshot } from "./types";
+import { type CypressSnapshot } from "./types";
 
 /**
  * Custom commands added to `cy` by `@chromatic-com/cypress/support`.

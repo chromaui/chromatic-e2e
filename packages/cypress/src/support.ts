@@ -2,7 +2,7 @@ import "./commands";
 
 export type { ChromaticCommands } from "./commands";
 import { takeSnapshot } from "./takeSnapshot";
-import { CypressSnapshot } from "./types";
+import { type CypressSnapshot } from "./types";
 
 const buildChromaticParams = (expose: Cypress.Cypress["expose"]) => ({
   ...(expose("diffThreshold") && {

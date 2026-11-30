@@ -19,10 +19,10 @@
     "@chromatic-com/shared-e2e": "workspace:*",
     "@chromaui/rrweb-snapshot": "2.0.0-alpha.19-noAbsolute",
     "@rrweb/types": "^2.0.0-alpha.18",
-    "@storybook/builder-vite": "^11.0.0-rc.0",
-    "@storybook/server": "^11.0.0-rc.0",
+    "@storybook/builder-vite": "https://pkg.pr.new/storybookjs/storybook/@storybook/builder-vite@ec9ef33",
+    "@storybook/server": "https://pkg.pr.new/storybookjs/storybook/@storybook/server@ec9ef33",
     "playwright": "^1.46.1",
-    "storybook": "^11.0.0-rc.0",
+    "storybook": "https://pkg.pr.new/storybookjs/storybook@ec9ef33",
     "vite": "^8.0.0"
   },
   "engines": {

@@ -154,6 +154,24 @@ test("keeps var() shorthand overridden by a later longhand in <style>", async ({
   expect(cssText).not.toMatch(/:\s*;/);
 });
 
+test("keeps serialized <style> when its rules have changed since parsing", async ({ task }) => {
+  const css = `.var-shorthand-modified { background: var(--color); background-size: 200%; }`;
+
+  const style = document.createElement("style");
+  style.textContent = css;
+  document.body.appendChild(style);
+
+  // Source text no longer represents the stylesheet
+  style.sheet?.insertRule(".inserted-rule { color: red; }");
+
+  await takeSnapshot("example");
+
+  const snapshots = await commands.__chromatic_getSnapshots(task.id);
+  const cssText = findStyleCssText(snapshots.example.snapshot, ".var-shorthand-modified");
+
+  expect(cssText).toContain(".inserted-rule { color: red; }");
+});
+
 test("saves adopted stylesheets of shadow DOM", async ({ task }) => {
   const host = document.createElement("div");
   host.id = "shadow-host";

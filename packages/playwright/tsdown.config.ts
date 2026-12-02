@@ -53,8 +53,8 @@ export default defineConfig([
     platform: "browser",
     outputOptions: { ...defaults.outputOptions, codeSplitting: false },
     deps: {
-      alwaysBundle: ["@chromaui/rrweb-snapshot"],
-      onlyBundle: ["@chromaui/rrweb-snapshot", "@rrweb/types"],
+      alwaysBundle: ["rrweb-snapshot"],
+      onlyBundle: ["rrweb-snapshot", "@rrweb/types"],
     },
   },
 ]);

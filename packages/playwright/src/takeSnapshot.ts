@@ -127,7 +127,7 @@ function filterIframes(
       return false;
     }
 
-    // rrweb-snapshot rewrites "src" -> "rr_src": https://github.com/chromaui/rrweb/blob/875dd23b7a8a46071b7c00a13c79e53ed08d1b97/packages/rrweb-snapshot/src/snapshot.ts#L769-L777
+    // rrweb-snapshot rewrites "src" -> "rr_src": https://github.com/rrweb-io/rrweb/blob/801c984d205bfab0f162d775b38033bd09c86b7a/packages/rrweb-snapshot/src/snapshot.ts#L768-L776
     return node.attributes?.rr_src === url;
   });
 }

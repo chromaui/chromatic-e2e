@@ -4,9 +4,9 @@ import {
   isIframeElement,
   isIframeSerializedNode,
 } from "@chromatic-com/shared-e2e/utils/nodes";
-import { rebuild, createMirror, createCache } from "@chromaui/rrweb-snapshot";
 import type { serializedNodeWithId } from "@rrweb/types";
 import { NodeType } from "@rrweb/types";
+import { rebuild, createMirror, createCache } from "rrweb-snapshot";
 import type { RenderContext, RenderToCanvas, WebRenderer } from "storybook/internal/types";
 
 const pageUrl = new URL(window.location.href);
@@ -98,6 +98,10 @@ const renderToCanvas: RenderToCanvas<RRWebFramework> = async (context) => {
     mirror,
     cache: createCache(),
     afterAppend: afterAppendIframes(snapshot),
+
+    // Rebuilding into Storybook's own document, instead of a sandboxed iframe, is intended.
+    // rrweb-snapshot rebuilds the <script> elements of the snapshot as <noscript>.
+    UNSAFE_allowUnprotectedRebuild: true,
   }) as HTMLElement;
 
   for (const [className, ids] of Object.entries(pseudoClassIds)) {
@@ -147,6 +151,7 @@ function afterAppendIframes(snapshot: serializedNodeWithId) {
 
         // Recursively build iframes within iframes
         afterAppend: afterAppendIframes(serializedNode.contentDocument),
+        UNSAFE_allowUnprotectedRebuild: true,
       });
 
       for (const [className, ids] of Object.entries(serializedNode.pseudoClassIds)) {

@@ -1,6 +1,6 @@
 import { type DOMSnapshots } from "@chromatic-com/shared-e2e";
-import { snapshot, createMirror } from "@chromaui/rrweb-snapshot";
 import { type serializedNodeWithId } from "@rrweb/types";
+import { snapshot, createMirror } from "rrweb-snapshot";
 
 export type { takeSnapshot };
 

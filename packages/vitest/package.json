@@ -41,7 +41,7 @@
     "test:vitest": "vitest --config test/vitest.config.e2e.ts"
   },
   "dependencies": {
-    "@chromaui/rrweb-snapshot": "2.0.0-alpha.19-noAbsolute",
+    "rrweb-snapshot": "2.2.2",
     "std-env": "^4.2.0",
     "tinyexec": "^1.2.4",
     "tinyrainbow": "^3.1.0"
@@ -49,7 +49,7 @@
   "devDependencies": {
     "@chromatic-com/archive-storybook": "workspace:*",
     "@chromatic-com/shared-e2e": "workspace:*",
-    "@rrweb/types": "^2.0.0-alpha.18",
+    "@rrweb/types": "2.2.2",
     "@vitest/browser-playwright": "^5.0.0",
     "extend-to-be-announced": "2.0.0",
     "msw": "^2.12.10",

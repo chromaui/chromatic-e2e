@@ -43,13 +43,13 @@
     "test:unit": "pnpm --filter @chromaui/chromatic-e2e run test:unit --project Cypress"
   },
   "dependencies": {
-    "@chromaui/rrweb-snapshot": "2.0.0-alpha.19-noAbsolute",
-    "chrome-remote-interface": "^0.33.0"
+    "chrome-remote-interface": "^0.33.0",
+    "rrweb-snapshot": "2.2.2"
   },
   "devDependencies": {
     "@chromatic-com/archive-storybook": "workspace:*",
     "@chromatic-com/shared-e2e": "workspace:*",
-    "@rrweb/types": "^2.0.0-alpha.18",
+    "@rrweb/types": "2.2.2",
     "cypress": "15.18.0",
     "start-server-and-test": "^2.0.3",
     "tsdown": "^0.22.14"

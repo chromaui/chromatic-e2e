@@ -1,5 +1,5 @@
-import { createMirror, snapshot } from "@chromaui/rrweb-snapshot";
 import type { serializedNodeWithId } from "@rrweb/types";
+import { createMirror, snapshot } from "rrweb-snapshot";
 
 import { CypressSnapshot } from "./types";
 

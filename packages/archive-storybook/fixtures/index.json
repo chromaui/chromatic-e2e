@@ -21,6 +21,16 @@
       "tags": ["dev", "test", "manifest"],
       "exportName": "Snapshot #1"
     },
+    "constructable-stylesheets-styles-render-in-shadow-dom-elements--snapshot-1": {
+      "type": "story",
+      "subtype": "story",
+      "id": "constructable-stylesheets-styles-render-in-shadow-dom-elements--snapshot-1",
+      "name": "snapshot 1",
+      "title": "constructable-stylesheets/styles render in shadow DOM elements",
+      "importPath": "./test-results/chromatic-archives/constructable-stylesheets-styles-render-in-shadow-dom-elements.stories.json",
+      "tags": ["dev", "test", "manifest"],
+      "exportName": "snapshot 1"
+    },
     "css-pseudo-states-captures-hover-state--hover": {
       "type": "story",
       "subtype": "story",

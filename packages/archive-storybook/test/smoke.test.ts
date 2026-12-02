@@ -100,6 +100,18 @@ test("applies pseudo-state classes", async ({ openStory, page }) => {
   expect(await target.getAttribute("class")).toBe(":hover");
 });
 
+test("renders constructable stylesheets of shadow DOM", async ({ openStory, page }) => {
+  await openStory("constructable-stylesheets-styles-render-in-shadow-dom-elements--snapshot-1");
+
+  const paragraphs = page.locator("#shadowHost, #shadowHost2").locator("p");
+  await expect.poll(() => paragraphs.count()).toBe(2);
+
+  const colors = await paragraphs.evaluateAll((elements) =>
+    elements.map((el) => getComputedStyle(el).color),
+  );
+  expect(colors).toEqual(["rgb(0, 128, 0)", "rgb(128, 0, 128)"]);
+});
+
 test("renders iframe contents", async ({ openStory, page }) => {
   await openStory("embeds-same-origin-embed-page-loads--snapshot-1");
 

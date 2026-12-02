@@ -1,0 +1,302 @@
+{
+  "snapshot": {
+    "type": 0,
+    "childNodes": [
+      { "type": 1, "name": "html", "publicId": "", "systemId": "", "rootId": 25, "id": 26 },
+      {
+        "type": 2,
+        "tagName": "html",
+        "attributes": {},
+        "childNodes": [
+          {
+            "type": 2,
+            "tagName": "head",
+            "attributes": {},
+            "childNodes": [],
+            "rootId": 25,
+            "id": 28
+          },
+          {
+            "type": 2,
+            "tagName": "body",
+            "attributes": {},
+            "childNodes": [
+              { "type": 3, "textContent": "\n    ", "rootId": 25, "id": 30 },
+              {
+                "type": 2,
+                "tagName": "h1",
+                "attributes": {},
+                "childNodes": [
+                  {
+                    "type": 3,
+                    "textContent": "Constructable Stylesheets in Shadow DOM",
+                    "rootId": 25,
+                    "id": 32
+                  }
+                ],
+                "rootId": 25,
+                "id": 31
+              },
+              { "type": 3, "textContent": "\n    ", "rootId": 25, "id": 33 },
+              {
+                "type": 2,
+                "tagName": "div",
+                "attributes": { "id": "shadowHost" },
+                "childNodes": [
+                  { "type": 3, "textContent": "\n      ", "rootId": 25, "id": 35 },
+                  {
+                    "type": 2,
+                    "tagName": "h2",
+                    "attributes": {},
+                    "childNodes": [
+                      {
+                        "type": 3,
+                        "textContent": "This section should have been generated using shadow DOM",
+                        "rootId": 25,
+                        "id": 37
+                      }
+                    ],
+                    "rootId": 25,
+                    "id": 36
+                  },
+                  { "type": 3, "textContent": "\n    ", "rootId": 25, "id": 38 },
+                  {
+                    "type": 2,
+                    "tagName": "div",
+                    "attributes": {},
+                    "childNodes": [
+                      {
+                        "type": 2,
+                        "tagName": "h2",
+                        "attributes": {},
+                        "childNodes": [
+                          {
+                            "type": 3,
+                            "textContent": "This section is generated using shadow DOM (I should be blue)",
+                            "rootId": 25,
+                            "id": 41
+                          }
+                        ],
+                        "rootId": 25,
+                        "id": 40
+                      },
+                      {
+                        "type": 2,
+                        "tagName": "p",
+                        "attributes": {},
+                        "childNodes": [
+                          { "type": 3, "textContent": "This section is ", "rootId": 25, "id": 43 },
+                          {
+                            "type": 2,
+                            "tagName": "strong",
+                            "attributes": {},
+                            "childNodes": [
+                              { "type": 3, "textContent": "locally", "rootId": 25, "id": 45 }
+                            ],
+                            "rootId": 25,
+                            "id": 44
+                          },
+                          {
+                            "type": 3,
+                            "textContent": " styled with constructable stylesheets created inside the shadow DOM. I should be ",
+                            "rootId": 25,
+                            "id": 46
+                          },
+                          {
+                            "type": 2,
+                            "tagName": "strong",
+                            "attributes": {},
+                            "childNodes": [
+                              { "type": 3, "textContent": "green", "rootId": 25, "id": 48 }
+                            ],
+                            "rootId": 25,
+                            "id": 47
+                          },
+                          {
+                            "type": 3,
+                            "textContent": " and the section background should be ",
+                            "rootId": 25,
+                            "id": 49
+                          },
+                          {
+                            "type": 2,
+                            "tagName": "strong",
+                            "attributes": {},
+                            "childNodes": [
+                              { "type": 3, "textContent": "cyan", "rootId": 25, "id": 51 }
+                            ],
+                            "rootId": 25,
+                            "id": 50
+                          },
+                          { "type": 3, "textContent": ".", "rootId": 25, "id": 52 }
+                        ],
+                        "rootId": 25,
+                        "id": 42
+                      }
+                    ],
+                    "rootId": 25,
+                    "id": 39,
+                    "isShadow": true
+                  }
+                ],
+                "rootId": 25,
+                "id": 34,
+                "isShadowHost": true,
+                "chromaticAdoptedStylesheets": [
+                  "div { background: cyan; padding: 10px; }",
+                  "h1, h2 { color: blue; }",
+                  "p { color: green; }"
+                ]
+              },
+              { "type": 3, "textContent": "\n    ", "rootId": 25, "id": 53 },
+              {
+                "type": 2,
+                "tagName": "p",
+                "attributes": {},
+                "childNodes": [
+                  {
+                    "type": 3,
+                    "textContent": "Paragraph outside the shadow DOM.",
+                    "rootId": 25,
+                    "id": 55
+                  }
+                ],
+                "rootId": 25,
+                "id": 54
+              },
+              { "type": 3, "textContent": "\n    ", "rootId": 25, "id": 56 },
+              {
+                "type": 2,
+                "tagName": "div",
+                "attributes": { "id": "shadowHost2" },
+                "childNodes": [
+                  { "type": 3, "textContent": "\n      ", "rootId": 25, "id": 58 },
+                  {
+                    "type": 2,
+                    "tagName": "h2",
+                    "attributes": {},
+                    "childNodes": [
+                      {
+                        "type": 3,
+                        "textContent": "This section should have been generated using shadow DOM",
+                        "rootId": 25,
+                        "id": 60
+                      }
+                    ],
+                    "rootId": 25,
+                    "id": 59
+                  },
+                  { "type": 3, "textContent": "\n    ", "rootId": 25, "id": 61 },
+                  {
+                    "type": 2,
+                    "tagName": "div",
+                    "attributes": {},
+                    "childNodes": [
+                      {
+                        "type": 2,
+                        "tagName": "h2",
+                        "attributes": {},
+                        "childNodes": [
+                          {
+                            "type": 3,
+                            "textContent": "This section is generated using shadow DOM (I should be red)",
+                            "rootId": 25,
+                            "id": 64
+                          }
+                        ],
+                        "rootId": 25,
+                        "id": 63
+                      },
+                      {
+                        "type": 2,
+                        "tagName": "p",
+                        "attributes": {},
+                        "childNodes": [
+                          { "type": 3, "textContent": "This section is ", "rootId": 25, "id": 66 },
+                          {
+                            "type": 2,
+                            "tagName": "strong",
+                            "attributes": {},
+                            "childNodes": [
+                              { "type": 3, "textContent": "locally", "rootId": 25, "id": 68 }
+                            ],
+                            "rootId": 25,
+                            "id": 67
+                          },
+                          {
+                            "type": 3,
+                            "textContent": " styled with constructable stylesheets created inside the shadow DOM. I should be ",
+                            "rootId": 25,
+                            "id": 69
+                          },
+                          {
+                            "type": 2,
+                            "tagName": "strong",
+                            "attributes": {},
+                            "childNodes": [
+                              { "type": 3, "textContent": "purple", "rootId": 25, "id": 71 }
+                            ],
+                            "rootId": 25,
+                            "id": 70
+                          },
+                          {
+                            "type": 3,
+                            "textContent": " and the section background should be ",
+                            "rootId": 25,
+                            "id": 72
+                          },
+                          {
+                            "type": 2,
+                            "tagName": "strong",
+                            "attributes": {},
+                            "childNodes": [
+                              { "type": 3, "textContent": "yellow", "rootId": 25, "id": 74 }
+                            ],
+                            "rootId": 25,
+                            "id": 73
+                          },
+                          { "type": 3, "textContent": ".", "rootId": 25, "id": 75 }
+                        ],
+                        "rootId": 25,
+                        "id": 65
+                      }
+                    ],
+                    "rootId": 25,
+                    "id": 62,
+                    "isShadow": true
+                  }
+                ],
+                "rootId": 25,
+                "id": 57,
+                "isShadowHost": true,
+                "chromaticAdoptedStylesheets": [
+                  "div { background: yellow; padding: 10px; }",
+                  "h1, h2 { color: red; }",
+                  "p { color: purple; }"
+                ]
+              },
+              { "type": 3, "textContent": "\n\n    ", "rootId": 25, "id": 76 },
+              {
+                "type": 2,
+                "tagName": "script",
+                "attributes": {},
+                "childNodes": [
+                  { "type": 3, "textContent": "SCRIPT_PLACEHOLDER", "rootId": 25, "id": 78 }
+                ],
+                "rootId": 25,
+                "id": 77
+              },
+              { "type": 3, "textContent": "\n  \n\n", "rootId": 25, "id": 79 }
+            ],
+            "rootId": 25,
+            "id": 29
+          }
+        ],
+        "rootId": 25,
+        "id": 27
+      }
+    ],
+    "id": 25
+  },
+  "pseudoClassIds": { ":hover": [], ":focus": [], ":focus-visible": [], ":active": [] }
+}

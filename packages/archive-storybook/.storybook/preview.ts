@@ -4,9 +4,10 @@ import {
   isIframeElement,
   isIframeSerializedNode,
 } from "@chromatic-com/shared-e2e/utils/nodes";
+import { adoptStylesheets } from "@chromatic-com/shared-e2e/utils/rrweb-snapshot";
 import type { serializedNodeWithId } from "@rrweb/types";
 import { NodeType } from "@rrweb/types";
-import { rebuild, createMirror, createCache } from "rrweb-snapshot";
+import { rebuild, createMirror, createCache, type Mirror } from "rrweb-snapshot";
 import type { RenderContext, RenderToCanvas, WebRenderer } from "storybook/internal/types";
 
 const pageUrl = new URL(window.location.href);
@@ -97,7 +98,7 @@ const renderToCanvas: RenderToCanvas<RRWebFramework> = async (context) => {
     doc: document,
     mirror,
     cache: createCache(),
-    afterAppend: afterAppendIframes(snapshot),
+    afterAppend: createAfterAppend(snapshot, mirror),
 
     // Rebuilding into Storybook's own document, instead of a sandboxed iframe, is intended.
     // rrweb-snapshot rebuilds the <script> elements of the snapshot as <noscript>.
@@ -129,8 +130,12 @@ const renderToCanvas: RenderToCanvas<RRWebFramework> = async (context) => {
   return () => {}; // We can't really cleanup
 };
 
-function afterAppendIframes(snapshot: serializedNodeWithId) {
+function createAfterAppend(snapshot: serializedNodeWithId, mirror: Mirror) {
   return function afterAppend(node: Node, id: number) {
+    if (isElement(node) && node.shadowRoot) {
+      adoptStylesheets(node, mirror.getMeta(node));
+    }
+
     if (!isIframeElement(node)) {
       return;
     }
@@ -150,7 +155,7 @@ function afterAppendIframes(snapshot: serializedNodeWithId) {
         cache: createCache(),
 
         // Recursively build iframes within iframes
-        afterAppend: afterAppendIframes(serializedNode.contentDocument),
+        afterAppend: createAfterAppend(serializedNode.contentDocument, mirror),
         UNSAFE_allowUnprotectedRebuild: true,
       });
 

@@ -100,6 +100,20 @@ test("applies pseudo-state classes", async ({ openStory, page }) => {
   expect(await target.getAttribute("class")).toBe(":hover");
 });
 
+test("applies styles of pseudo-state classes", async ({ openStory, page }) => {
+  await openStory("css-pseudo-states-captures-focus-state--focus");
+
+  const target = page.locator("button#target");
+  await target.waitFor();
+
+  expect(await target.getAttribute("class")).toBe(":hover :focus");
+
+  // `#target:focus` is declared after `#target:hover`
+  expect(await target.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
+    "rgb(255, 0, 0)",
+  );
+});
+
 test("renders constructable stylesheets of shadow DOM", async ({ openStory, page }) => {
   await openStory("constructable-stylesheets-styles-render-in-shadow-dom-elements--snapshot-1");
 

@@ -10,6 +10,8 @@ import { NodeType } from "@rrweb/types";
 import { rebuild, createMirror, createCache, type Mirror } from "rrweb-snapshot";
 import type { RenderContext, RenderToCanvas, WebRenderer } from "storybook/internal/types";
 
+import { addPseudoClassSelectors } from "../src/pseudo-class-selectors.ts";
+
 const pageUrl = new URL(window.location.href);
 pageUrl.pathname = "";
 pageUrl.search = "";
@@ -126,6 +128,10 @@ const renderToCanvas: RenderToCanvas<RRWebFramework> = async (context) => {
   document.head.innerHTML +=
     '<script id="storybook-root"></script><script id="storybook-docs"></script>';
 
+  // Makes the pseudo-state classes added above apply styles. Must be done after the `innerHTML`
+  // assignment above, as it re-creates the stylesheets of <head>.
+  addPseudoClassSelectors(document);
+
   context.showMain();
   return () => {}; // We can't really cleanup
 };
@@ -158,6 +164,10 @@ function createAfterAppend(snapshot: serializedNodeWithId, mirror: Mirror) {
         afterAppend: createAfterAppend(serializedNode.contentDocument, mirror),
         UNSAFE_allowUnprotectedRebuild: true,
       });
+
+      if (node.contentDocument) {
+        addPseudoClassSelectors(node.contentDocument);
+      }
 
       for (const [className, ids] of Object.entries(serializedNode.pseudoClassIds)) {
         for (const id of ids) {

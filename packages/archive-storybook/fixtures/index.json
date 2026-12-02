@@ -31,6 +31,16 @@
       "tags": ["dev", "test", "manifest"],
       "exportName": "snapshot 1"
     },
+    "css-pseudo-states-captures-focus-state--focus": {
+      "type": "story",
+      "subtype": "story",
+      "id": "css-pseudo-states-captures-focus-state--focus",
+      "name": "focus",
+      "title": "css-pseudo-states/captures :focus state",
+      "importPath": "./test-results/chromatic-archives/css-pseudo-states-captures-focus-state.stories.json",
+      "tags": ["dev", "test", "manifest"],
+      "exportName": "focus"
+    },
     "css-pseudo-states-captures-hover-state--hover": {
       "type": "story",
       "subtype": "story",

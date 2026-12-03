@@ -33,7 +33,7 @@ export default defineConfig([
       onlyBundle: ["@rrweb/types", "mime", "srcset", "storybook"],
 
       // Fails the build if the output imports anything else, e.g. `storybook` after a Storybook upgrade
-      onlyImport: ["@chromaui/rrweb-snapshot", "chrome-remote-interface"],
+      onlyImport: ["rrweb-snapshot", "chrome-remote-interface"],
     },
     outputOptions: {
       ...defaults.outputOptions,

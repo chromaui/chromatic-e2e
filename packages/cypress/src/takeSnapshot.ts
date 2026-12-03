@@ -1,5 +1,6 @@
-import { createMirror, snapshot } from "@chromaui/rrweb-snapshot";
+import { enhanceNode } from "@chromatic-com/shared-e2e/utils/rrweb-snapshot";
 import type { serializedNodeWithId } from "@rrweb/types";
+import { createMirror, snapshot } from "rrweb-snapshot";
 
 import { CypressSnapshot } from "./types";
 
@@ -15,7 +16,11 @@ export const takeSnapshot = (
     }
 
     const mirror = createMirror();
-    const domSnapshot = snapshot(doc, { recordCanvas: true, mirror })!;
+    const domSnapshot = snapshot(doc, {
+      recordCanvas: true,
+      mirror,
+      onSerialize: (node) => enhanceNode(node, mirror),
+    })!;
 
     const pseudoClassIds: CypressSnapshot["pseudoClassIds"] = {};
 

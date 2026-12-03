@@ -77,12 +77,9 @@ importers:
       '@chromatic-com/shared-e2e':
         specifier: workspace:*
         version: link:../shared
-      '@chromaui/rrweb-snapshot':
-        specifier: 2.0.0-alpha.19-noAbsolute
-        version: 2.0.0-alpha.19-noAbsolute
       '@rrweb/types':
-        specifier: ^2.0.0-alpha.18
-        version: 2.1.0
+        specifier: 2.2.2
+        version: 2.2.2
       '@storybook/builder-vite':
         specifier: 10.6.5
         version: 10.6.5(storybook@10.6.5(@types/react@17.0.93)(prettier@3.9.5)(react@19.2.7))(vite@8.1.4(@types/node@22.20.1)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.49.0)(yaml@2.9.0))
@@ -92,6 +89,9 @@ importers:
       playwright:
         specifier: ^1.46.1
         version: 1.61.1
+      rrweb-snapshot:
+        specifier: 2.2.2
+        version: 2.2.2
       storybook:
         specifier: 10.6.5
         version: 10.6.5(@types/react@17.0.93)(prettier@3.9.5)(react@19.2.7)
@@ -101,12 +101,12 @@ importers:
 
   packages/cypress:
     dependencies:
-      '@chromaui/rrweb-snapshot':
-        specifier: 2.0.0-alpha.19-noAbsolute
-        version: 2.0.0-alpha.19-noAbsolute
       chrome-remote-interface:
         specifier: ^0.33.0
         version: 0.33.3
+      rrweb-snapshot:
+        specifier: 2.2.2
+        version: 2.2.2
     devDependencies:
       '@chromatic-com/archive-storybook':
         specifier: workspace:*
@@ -115,8 +115,8 @@ importers:
         specifier: workspace:*
         version: link:../shared
       '@rrweb/types':
-        specifier: ^2.0.0-alpha.18
-        version: 2.1.0
+        specifier: 2.2.2
+        version: 2.2.2
       cypress:
         specifier: 15.18.0
         version: 15.18.0
@@ -129,9 +129,9 @@ importers:
 
   packages/playwright:
     dependencies:
-      '@chromaui/rrweb-snapshot':
-        specifier: 2.0.0-alpha.19-noAbsolute
-        version: 2.0.0-alpha.19-noAbsolute
+      rrweb-snapshot:
+        specifier: 2.2.2
+        version: 2.2.2
     devDependencies:
       '@chromatic-com/archive-storybook':
         specifier: workspace:*
@@ -143,8 +143,8 @@ importers:
         specifier: ^1.46.1
         version: 1.61.1
       '@rrweb/types':
-        specifier: ^2.0.0-alpha.18
-        version: 2.1.0
+        specifier: 2.2.2
+        version: 2.2.2
       express:
         specifier: ^4.18.2
         version: 4.22.2
@@ -163,16 +163,16 @@ importers:
 
   packages/shared:
     dependencies:
-      '@chromaui/rrweb-snapshot':
-        specifier: 2.0.0-alpha.19-noAbsolute
-        version: 2.0.0-alpha.19-noAbsolute
+      rrweb-snapshot:
+        specifier: 2.2.2
+        version: 2.2.2
     devDependencies:
       '@playwright/test':
         specifier: ^1.46.1
         version: 1.61.1
       '@rrweb/types':
-        specifier: ^2.0.0-alpha.18
-        version: 2.1.0
+        specifier: 2.2.2
+        version: 2.2.2
       '@testing-library/dom':
         specifier: ^8.1.0
         version: 8.20.1
@@ -215,9 +215,9 @@ importers:
 
   packages/vitest:
     dependencies:
-      '@chromaui/rrweb-snapshot':
-        specifier: 2.0.0-alpha.19-noAbsolute
-        version: 2.0.0-alpha.19-noAbsolute
+      rrweb-snapshot:
+        specifier: 2.2.2
+        version: 2.2.2
       std-env:
         specifier: ^4.2.0
         version: 4.2.0
@@ -235,8 +235,8 @@ importers:
         specifier: workspace:*
         version: link:../shared
       '@rrweb/types':
-        specifier: ^2.0.0-alpha.18
-        version: 2.1.0
+        specifier: 2.2.2
+        version: 2.2.2
       '@vitest/browser-playwright':
         specifier: ^5.0.0
         version: 5.0.0(msw@2.15.0(@types/node@22.20.1)(typescript@5.9.3))(playwright@1.61.1)(vite@8.1.4(@types/node@22.20.1)(esbuild@0.27.7)(jiti@2.7.0)(terser@5.49.0)(yaml@2.9.0))(vitest@5.0.0)
@@ -347,9 +347,6 @@ packages:
 
   '@changesets/write@0.4.0':
     resolution: {integrity: sha512-CdTLvIOPiCNuH71pyDu3rA+Q0n65cmAbXnwWH84rKGiFumFzkmHNT8KHTMEchcxN+Kl8I54xGUhJ7l3E7X396Q==}
-
-  '@chromaui/rrweb-snapshot@2.0.0-alpha.19-noAbsolute':
-    resolution: {integrity: sha512-FTsZCNv4dBR8q4UcazvxRw721r6xtsRKkC6Xo8NiEXDekA/JbVDHuWkPxxM0IvyX9Vo/yhCsYviXFrUqqeOaVQ==}
 
   '@cypress/request@4.0.1':
     resolution: {integrity: sha512-y20e+e6dFYkOUUJLVUZTsJRuTiXZaUQ32WD+R/ux/HBybbTx4ge7cNINcua0pU8+SNkKuRbOF12mBmzuzM8n5w==}
@@ -1380,8 +1377,8 @@ packages:
   '@rolldown/pluginutils@1.0.1':
     resolution: {integrity: sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==}
 
-  '@rrweb/types@2.1.0':
-    resolution: {integrity: sha512-svOHkcuukP6rIjz2umwVsS7uYct+2h0N97+bg+8IJYKIUj5+YjwIvqx5y9NILFKPIu3yk+Mb+KDFfJ8RV+4JlA==}
+  '@rrweb/types@2.2.2':
+    resolution: {integrity: sha512-b9BNYEBcQF9dGQ5JJOoqBEFM7HlLmOdKgCfS2qkQj3gevF1wyuJIGPDGpaAYpl0H24fFOHGw6IdbYH6qrZNk1w==}
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -2933,8 +2930,8 @@ packages:
     resolution: {integrity: sha512-dkEJPVvun4FryqBmZ5KhDo0K9iDXAwn08tMLDinNdRBNPcYEDiWYysLcc6k3mjTMlbP9KyylvRpd4wFtwrT9rw==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
-  nanoid@3.3.16:
-    resolution: {integrity: sha512-bzlKTyNJ7+LdGIIwy8ijFpIqEQIvafahV7eYykJ8Cvh42EdJeODoJ6gUJXpQJvej1BddH8OqTXZNE/KfbWAu8Q==}
+  nanoid@3.3.20:
+    resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
 
@@ -3149,8 +3146,8 @@ packages:
     resolution: {integrity: sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==}
     engines: {node: '>= 0.4'}
 
-  postcss@8.5.19:
-    resolution: {integrity: sha512-Mz8SaolMd8nB+G13WkORcxQKHZ/NE4xXevtkJHVuG+guo9/wYKlIMTKAqGdEmYOXR2ijPjTYNHssizdaVSUNdQ==}
+  postcss@8.5.34:
+    resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
   prettier@2.8.8:
@@ -3309,6 +3306,9 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
+  rrweb-snapshot@2.2.2:
+    resolution: {integrity: sha512-/0w4Xzd/Tw5a80dmEmv8/YkFitJYoMOnbtmt0jCAEdZ1w0nDSw5hvf59E/oDLy+z+x+vCcT0ibI+IYWeuCHegQ==}
+
   run-applescript@7.1.0:
     resolution: {integrity: sha512-DPe5pVFaAsinSaV6QjQ6gdiedWDcRCbUuiQfQa2wmWV7+xC9bGulGI8+TdRmoFkAPaBXk8CrAbnlY2ISniJ47Q==}
     engines: {node: '>=18'}
@@ -3422,6 +3422,10 @@ packages:
   source-map-js@1.2.1:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
     engines: {node: '>=0.10.0'}
+
+  source-map-js@1.3.0:
+    resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
+    engines: {node: '>=6.0.0'}
 
   source-map-support@0.5.21:
     resolution: {integrity: sha512-uBHU3L3czsIyYXKX88fdrGovxdSCoTGDRZ6SYXtSRxLZUzHg5P/66Ht6uoUlHu9EZod+inXhKo3qQgwXUT/y1w==}
@@ -4116,10 +4120,6 @@ snapshots:
       human-id: 4.2.0
       prettier: 2.8.8
 
-  '@chromaui/rrweb-snapshot@2.0.0-alpha.19-noAbsolute':
-    dependencies:
-      postcss: 8.5.19
-
   '@cypress/request@4.0.1':
     dependencies:
       aws-sign2: 0.7.0
@@ -4781,7 +4781,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.0.1': {}
 
-  '@rrweb/types@2.1.0': {}
+  '@rrweb/types@2.2.2': {}
 
   '@standard-schema/spec@1.1.0': {}
 
@@ -6368,7 +6368,7 @@ snapshots:
 
   mute-stream@3.0.0: {}
 
-  nanoid@3.3.16: {}
+  nanoid@3.3.20: {}
 
   negotiator@0.6.3: {}
 
@@ -6604,11 +6604,11 @@ snapshots:
 
   possible-typed-array-names@1.1.0: {}
 
-  postcss@8.5.19:
+  postcss@8.5.34:
     dependencies:
-      nanoid: 3.3.16
+      nanoid: 3.3.20
       picocolors: 1.1.1
-      source-map-js: 1.2.1
+      source-map-js: 1.3.0
 
   prettier@2.8.8: {}
 
@@ -6792,6 +6792,10 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.2.7
       '@rolldown/binding-win32-x64-msvc': 1.2.7
 
+  rrweb-snapshot@2.2.2:
+    dependencies:
+      postcss: 8.5.34
+
   run-applescript@7.1.0: {}
 
   run-parallel@1.2.0:
@@ -6933,6 +6937,8 @@ snapshots:
       is-fullwidth-code-point: 5.1.0
 
   source-map-js@1.2.1: {}
+
+  source-map-js@1.3.0: {}
 
   source-map-support@0.5.21:
     dependencies:
@@ -7230,7 +7236,7 @@ snapshots:
     dependencies:
       lightningcss: 1.32.0
       picomatch: 4.0.7
-      postcss: 8.5.19
+      postcss: 8.5.34
       rolldown: 1.1.5
       tinyglobby: 0.2.17
     optionalDependencies:

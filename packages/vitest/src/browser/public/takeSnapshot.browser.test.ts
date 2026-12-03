@@ -132,6 +132,32 @@ test("blob URLs are replaced with data URLs", async ({ task }) => {
   expect(img.src).toMatch(/^blob:/);
 });
 
+test("saves adopted stylesheets of shadow DOM", async ({ task }) => {
+  const host = document.createElement("div");
+  host.id = "shadow-host";
+  document.body.appendChild(host);
+
+  const shadowRoot = host.attachShadow({ mode: "open" });
+  shadowRoot.innerHTML = "<p>Shadow content</p>";
+
+  const first = new CSSStyleSheet();
+  first.replaceSync("p { color: red; }");
+  const second = new CSSStyleSheet();
+  second.replaceSync("p { background: blue; }");
+  shadowRoot.adoptedStyleSheets = [first, second];
+
+  await takeSnapshot("example");
+
+  const snapshots = await commands.__chromatic_getSnapshots(task.id);
+  const node = findNode(snapshots.example.snapshot, (n) => n.attributes?.id === "shadow-host");
+
+  expect(node?.isShadowHost).toBe(true);
+  expect(node?.chromaticAdoptedStylesheets).toEqual([
+    "p { color: red; }",
+    "p { background: blue; }",
+  ]);
+});
+
 describe("snapshot failure tracking", () => {
   configure({ disableAutoSnapshot: true });
 
@@ -204,3 +230,30 @@ describe("snapshot failure tracking", () => {
     });
   });
 });
+
+type SnapshotNode = {
+  tagName?: string;
+  attributes?: Record<string, unknown>;
+  childNodes?: SnapshotNode[];
+  isShadowHost?: boolean;
+  chromaticAdoptedStylesheets?: string[];
+};
+
+function findNode(
+  node: SnapshotNode,
+  predicate: (node: SnapshotNode) => boolean,
+): SnapshotNode | undefined {
+  if (predicate(node)) {
+    return node;
+  }
+
+  for (const child of node.childNodes ?? []) {
+    const match = findNode(child, predicate);
+
+    if (match) {
+      return match;
+    }
+  }
+
+  return undefined;
+}

@@ -1,12 +1,17 @@
 import { type DOMSnapshots } from "@chromatic-com/shared-e2e";
-import { snapshot, createMirror } from "@chromaui/rrweb-snapshot";
+import { enhanceNode } from "@chromatic-com/shared-e2e/utils/rrweb-snapshot";
 import { type serializedNodeWithId } from "@rrweb/types";
+import { snapshot, createMirror } from "rrweb-snapshot";
 
 export type { takeSnapshot };
 
 async function takeSnapshot() {
   const mirror = createMirror();
-  const domSnapshot = snapshot(document, { recordCanvas: true, mirror });
+  const domSnapshot = snapshot(document, {
+    recordCanvas: true,
+    mirror,
+    onSerialize: (node) => enhanceNode(node, mirror),
+  });
 
   const colorScheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 

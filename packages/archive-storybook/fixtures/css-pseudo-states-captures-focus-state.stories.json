@@ -1,0 +1,38 @@
+{
+  "title": "css-pseudo-states/captures :focus state",
+  "stories": [
+    {
+      "name": "focus",
+      "globals": {
+        "viewport": "w1280h720"
+      },
+      "parameters": {
+        "__id": "css-pseudo-states-captures-focus-state--focus",
+        "server": {
+          "id": "css-pseudo-states-captures-focus-state-focus"
+        },
+        "chromatic": {
+          "colorScheme": "light",
+          "modes": {
+            "w1280h720": {
+              "viewport": "w1280h720"
+            }
+          }
+        },
+        "viewport": {
+          "options": {
+            "w1280h720": {
+              "name": "w1280h720",
+              "type": "desktop",
+              "styles": {
+                "width": "1280px",
+                "height": "720px"
+              }
+            }
+          },
+          "defaultViewport": "w1280h720"
+        }
+      }
+    }
+  ]
+}

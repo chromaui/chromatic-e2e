@@ -4,10 +4,13 @@ import {
   isIframeElement,
   isIframeSerializedNode,
 } from "@chromatic-com/shared-e2e/utils/nodes";
-import { rebuild, createMirror, createCache } from "@chromaui/rrweb-snapshot";
+import { adoptStylesheets } from "@chromatic-com/shared-e2e/utils/rrweb-snapshot";
 import type { serializedNodeWithId } from "@rrweb/types";
 import { NodeType } from "@rrweb/types";
+import { rebuild, createMirror, createCache, type Mirror } from "rrweb-snapshot";
 import type { RenderContext, RenderToCanvas, WebRenderer } from "storybook/internal/types";
+
+import { addPseudoClassSelectors } from "../src/pseudo-class-selectors.ts";
 
 const pageUrl = new URL(window.location.href);
 pageUrl.pathname = "";
@@ -97,7 +100,11 @@ const renderToCanvas: RenderToCanvas<RRWebFramework> = async (context) => {
     doc: document,
     mirror,
     cache: createCache(),
-    afterAppend: afterAppendIframes(snapshot),
+    afterAppend: createAfterAppend(snapshot, mirror),
+
+    // Rebuilding into Storybook's own document, instead of a sandboxed iframe, is intended.
+    // rrweb-snapshot rebuilds the <script> elements of the snapshot as <noscript>.
+    UNSAFE_allowUnprotectedRebuild: true,
   }) as HTMLElement;
 
   for (const [className, ids] of Object.entries(pseudoClassIds)) {
@@ -121,12 +128,20 @@ const renderToCanvas: RenderToCanvas<RRWebFramework> = async (context) => {
   document.head.innerHTML +=
     '<script id="storybook-root"></script><script id="storybook-docs"></script>';
 
+  // Makes the pseudo-state classes added above apply styles. Must be done after the `innerHTML`
+  // assignment above, as it re-creates the stylesheets of <head>.
+  addPseudoClassSelectors(document);
+
   context.showMain();
   return () => {}; // We can't really cleanup
 };
 
-function afterAppendIframes(snapshot: serializedNodeWithId) {
+function createAfterAppend(snapshot: serializedNodeWithId, mirror: Mirror) {
   return function afterAppend(node: Node, id: number) {
+    if (isElement(node) && node.shadowRoot) {
+      adoptStylesheets(node, mirror.getMeta(node));
+    }
+
     if (!isIframeElement(node)) {
       return;
     }
@@ -146,8 +161,13 @@ function afterAppendIframes(snapshot: serializedNodeWithId) {
         cache: createCache(),
 
         // Recursively build iframes within iframes
-        afterAppend: afterAppendIframes(serializedNode.contentDocument),
+        afterAppend: createAfterAppend(serializedNode.contentDocument, mirror),
+        UNSAFE_allowUnprotectedRebuild: true,
       });
+
+      if (node.contentDocument) {
+        addPseudoClassSelectors(node.contentDocument);
+      }
 
       for (const [className, ids] of Object.entries(serializedNode.pseudoClassIds)) {
         for (const id of ids) {

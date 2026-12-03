@@ -841,7 +841,11 @@ function excludeVirtualModules(mod: Module) {
 
 // Exclude plugin source files from the stats report, as they are not relevant to the test results.
 function excludePluginSources(mod: Module) {
-  return !mod.id.includes("src/browser/") && !mod.id.includes("src/index.ts");
+  return (
+    !mod.id.includes("src/browser/") &&
+    !mod.id.includes("src/index.ts") &&
+    !mod.id.includes("/shared/src/utils/")
+  );
 }
 
 function excludeVitest5OnlyModules(mod: Module) {

@@ -1,0 +1,206 @@
+{
+  "snapshot": {
+    "type": 0,
+    "childNodes": [
+      { "type": 1, "name": "html", "publicId": "", "systemId": "", "rootId": 51, "id": 52 },
+      {
+        "type": 2,
+        "tagName": "html",
+        "attributes": {},
+        "childNodes": [
+          {
+            "type": 2,
+            "tagName": "head",
+            "attributes": {},
+            "childNodes": [
+              { "type": 3, "textContent": "\n    ", "rootId": 51, "id": 55 },
+              {
+                "type": 2,
+                "tagName": "style",
+                "attributes": {
+                  "_cssText": "body { font-family: sans-serif; padding: 20px; }button { display: inline-block; padding: 10px 20px; margin: 10px; font-size: 18px; font-weight: bold; background: black; color: white; border: 2px solid rgb(51, 51, 51); text-decoration: none; }.label { padding: 5px 10px; margin: 2px; display: inline-block; color: white; }#tab-cycle { font-size: 10px; padding: 0px; margin: 0px; }#target { display: block; }#target:hover { background: blue; }#target:focus { background: red; }#target:focus-visible { background: orange; }#target:active { background: green; }"
+                },
+                "childNodes": [{ "type": 3, "textContent": "", "rootId": 51, "id": 57 }],
+                "rootId": 51,
+                "id": 56
+              },
+              { "type": 3, "textContent": "\n  ", "rootId": 51, "id": 58 }
+            ],
+            "rootId": 51,
+            "id": 54
+          },
+          { "type": 3, "textContent": "\n  ", "rootId": 51, "id": 59 },
+          {
+            "type": 2,
+            "tagName": "body",
+            "attributes": {},
+            "childNodes": [
+              { "type": 3, "textContent": "\n    ", "rootId": 51, "id": 61 },
+              {
+                "type": 2,
+                "tagName": "ul",
+                "attributes": {},
+                "childNodes": [
+                  { "type": 3, "textContent": "\n      ", "rootId": 51, "id": 63 },
+                  {
+                    "type": 2,
+                    "tagName": "li",
+                    "attributes": {},
+                    "childNodes": [
+                      {
+                        "type": 2,
+                        "tagName": "span",
+                        "attributes": {},
+                        "childNodes": [
+                          { "type": 3, "textContent": "Hover:", "rootId": 51, "id": 66 }
+                        ],
+                        "rootId": 51,
+                        "id": 65
+                      },
+                      { "type": 3, "textContent": " ", "rootId": 51, "id": 67 },
+                      {
+                        "type": 2,
+                        "tagName": "span",
+                        "attributes": { "class": "label", "style": "background-color: blue" },
+                        "childNodes": [
+                          { "type": 3, "textContent": "Blue", "rootId": 51, "id": 69 }
+                        ],
+                        "rootId": 51,
+                        "id": 68
+                      }
+                    ],
+                    "rootId": 51,
+                    "id": 64
+                  },
+                  { "type": 3, "textContent": "\n      ", "rootId": 51, "id": 70 },
+                  {
+                    "type": 2,
+                    "tagName": "li",
+                    "attributes": {},
+                    "childNodes": [
+                      {
+                        "type": 2,
+                        "tagName": "span",
+                        "attributes": {},
+                        "childNodes": [
+                          { "type": 3, "textContent": "Active:", "rootId": 51, "id": 73 }
+                        ],
+                        "rootId": 51,
+                        "id": 72
+                      },
+                      { "type": 3, "textContent": " ", "rootId": 51, "id": 74 },
+                      {
+                        "type": 2,
+                        "tagName": "span",
+                        "attributes": { "class": "label", "style": "background-color: green" },
+                        "childNodes": [
+                          { "type": 3, "textContent": "Green", "rootId": 51, "id": 76 }
+                        ],
+                        "rootId": 51,
+                        "id": 75
+                      }
+                    ],
+                    "rootId": 51,
+                    "id": 71
+                  },
+                  { "type": 3, "textContent": "\n      ", "rootId": 51, "id": 77 },
+                  {
+                    "type": 2,
+                    "tagName": "li",
+                    "attributes": {},
+                    "childNodes": [
+                      {
+                        "type": 2,
+                        "tagName": "span",
+                        "attributes": {},
+                        "childNodes": [
+                          { "type": 3, "textContent": "Focus:", "rootId": 51, "id": 80 }
+                        ],
+                        "rootId": 51,
+                        "id": 79
+                      },
+                      { "type": 3, "textContent": " ", "rootId": 51, "id": 81 },
+                      {
+                        "type": 2,
+                        "tagName": "span",
+                        "attributes": { "class": "label", "style": "background-color: red" },
+                        "childNodes": [{ "type": 3, "textContent": "Red", "rootId": 51, "id": 83 }],
+                        "rootId": 51,
+                        "id": 82
+                      }
+                    ],
+                    "rootId": 51,
+                    "id": 78
+                  },
+                  { "type": 3, "textContent": "\n      ", "rootId": 51, "id": 84 },
+                  {
+                    "type": 2,
+                    "tagName": "li",
+                    "attributes": {},
+                    "childNodes": [
+                      { "type": 3, "textContent": "\n        ", "rootId": 51, "id": 86 },
+                      {
+                        "type": 2,
+                        "tagName": "span",
+                        "attributes": {},
+                        "childNodes": [
+                          { "type": 3, "textContent": "Focus Visible:", "rootId": 51, "id": 88 }
+                        ],
+                        "rootId": 51,
+                        "id": 87
+                      },
+                      { "type": 3, "textContent": "\n        ", "rootId": 51, "id": 89 },
+                      {
+                        "type": 2,
+                        "tagName": "span",
+                        "attributes": { "class": "label", "style": "background-color: orange" },
+                        "childNodes": [
+                          { "type": 3, "textContent": "Orange", "rootId": 51, "id": 91 }
+                        ],
+                        "rootId": 51,
+                        "id": 90
+                      },
+                      { "type": 3, "textContent": "\n      ", "rootId": 51, "id": 92 }
+                    ],
+                    "rootId": 51,
+                    "id": 85
+                  },
+                  { "type": 3, "textContent": "\n    ", "rootId": 51, "id": 93 }
+                ],
+                "rootId": 51,
+                "id": 62
+              },
+              { "type": 3, "textContent": "\n    ", "rootId": 51, "id": 94 },
+              {
+                "type": 2,
+                "tagName": "button",
+                "attributes": { "id": "tab-cycle" },
+                "childNodes": [
+                  { "type": 3, "textContent": "Focus this before tab", "rootId": 51, "id": 96 }
+                ],
+                "rootId": 51,
+                "id": 95
+              },
+              { "type": 3, "textContent": "\n\n    ", "rootId": 51, "id": 97 },
+              {
+                "type": 2,
+                "tagName": "button",
+                "attributes": { "id": "target" },
+                "childNodes": [{ "type": 3, "textContent": "target", "rootId": 51, "id": 99 }],
+                "rootId": 51,
+                "id": 98
+              },
+              { "type": 3, "textContent": "\n  \n\n", "rootId": 51, "id": 100 }
+            ],
+            "rootId": 51,
+            "id": 60
+          }
+        ],
+        "rootId": 51,
+        "id": 53
+      }
+    ],
+    "id": 51
+  },
+  "pseudoClassIds": { ":hover": [53, 60, 98], ":focus": [98], ":focus-visible": [], ":active": [] }
+}

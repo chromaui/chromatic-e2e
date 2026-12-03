@@ -100,6 +100,32 @@ test("applies pseudo-state classes", async ({ openStory, page }) => {
   expect(await target.getAttribute("class")).toBe(":hover");
 });
 
+test("applies styles of pseudo-state classes", async ({ openStory, page }) => {
+  await openStory("css-pseudo-states-captures-focus-state--focus");
+
+  const target = page.locator("button#target");
+  await target.waitFor();
+
+  expect(await target.getAttribute("class")).toBe(":hover :focus");
+
+  // `#target:focus` is declared after `#target:hover`
+  expect(await target.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
+    "rgb(255, 0, 0)",
+  );
+});
+
+test("renders constructable stylesheets of shadow DOM", async ({ openStory, page }) => {
+  await openStory("constructable-stylesheets-styles-render-in-shadow-dom-elements--snapshot-1");
+
+  const paragraphs = page.locator("#shadowHost, #shadowHost2").locator("p");
+  await expect.poll(() => paragraphs.count()).toBe(2);
+
+  const colors = await paragraphs.evaluateAll((elements) =>
+    elements.map((el) => getComputedStyle(el).color),
+  );
+  expect(colors).toEqual(["rgb(0, 128, 0)", "rgb(128, 0, 128)"]);
+});
+
 test("renders iframe contents", async ({ openStory, page }) => {
   await openStory("embeds-same-origin-embed-page-loads--snapshot-1");
 

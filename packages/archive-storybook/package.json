@@ -17,11 +17,11 @@
   },
   "devDependencies": {
     "@chromatic-com/shared-e2e": "workspace:*",
-    "@chromaui/rrweb-snapshot": "2.0.0-alpha.19-noAbsolute",
-    "@rrweb/types": "^2.0.0-alpha.18",
+    "@rrweb/types": "2.2.2",
     "@storybook/builder-vite": "10.6.5",
     "@storybook/server": "10.6.5",
     "playwright": "^1.46.1",
+    "rrweb-snapshot": "2.2.2",
     "storybook": "10.6.5",
     "vite": "^8.0.0"
   },

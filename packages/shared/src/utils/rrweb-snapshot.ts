@@ -79,6 +79,10 @@ function captureAdoptedStylesheets(node: Node, serializedNode: SerializedShadowH
  * The source text still has it, so use that as long as nothing (e.g. `insertRule`) has changed the
  * stylesheet since it was parsed.
  *
+ * Known limitation: a CSSOM edit that changes only the `var()` of such a shorthand, e.g. from
+ * `var(--a)` to `var(--b)`, is not detected, and the stale source text is used. The edited rule
+ * serializes to the same empty longhands, and the CSSOM does not expose the `var()` anywhere else.
+ *
  * See rrweb-io/rrweb#1322, #1667, #2052
  */
 function restoreVarShorthands(node: Node, serializedNode: serializedNodeWithId) {
@@ -102,6 +106,9 @@ function restoreVarShorthands(node: Node, serializedNode: serializedNodeWithId) 
     const parsed = new view.CSSStyleSheet();
     parsed.replaceSync(style.textContent);
 
+    // `replaceSync()` drops `@import` rules, so a <style> with them is skipped here too. That is
+    // intended: rrweb-snapshot inlines the imported stylesheets into `_cssText`, and the source
+    // text would replace them with a bare `@import url(...)`.
     if (stringifyRules(parsed) !== stringifyRules(style.sheet)) {
       return;
     }

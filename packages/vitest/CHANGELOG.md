@@ -1,5 +1,11 @@
 # @chromatic-com/vitest
 
+## 1.1.1
+
+### Patch Changes
+
+- 83daca8: Fix: Replace `@chromaui/rrweb-snapshot` fork with upstream `rrweb-snapshot`
+
 ## 1.1.0
 
 ### Minor Changes

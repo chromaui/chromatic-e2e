@@ -1,5 +1,12 @@
 # chromatic-playwright
 
+## 1.1.1
+
+### Patch Changes
+
+- ad54cbe: Fix: Update Storybook to v11
+- 83daca8: Fix: Replace `@chromaui/rrweb-snapshot` fork with upstream `rrweb-snapshot`
+
 ## 1.1.0
 
 ### Minor Changes

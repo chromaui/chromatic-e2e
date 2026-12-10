@@ -1,6 +1,6 @@
 import { type DOMSnapshots } from "@chromatic-com/shared-e2e";
 import { enhanceNode } from "@chromatic-com/shared-e2e/utils/rrweb-snapshot";
-import { serializedNodeWithId } from "@rrweb/types";
+import { type serializedNodeWithId } from "@rrweb/types";
 import { snapshot as rrwebSnapshot, createMirror } from "rrweb-snapshot";
 import { assert } from "vitest";
 import { commands } from "vitest/browser";

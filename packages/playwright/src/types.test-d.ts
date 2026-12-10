@@ -1,5 +1,5 @@
 import * as publicAPI from "@chromatic-com/playwright";
-import { Page, TestInfo } from "@playwright/test";
+import { type Page, type TestInfo } from "@playwright/test";
 import { expectTypeOf, test } from "vitest";
 
 test("test.use() chromatic options", () => {

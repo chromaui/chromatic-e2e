@@ -18,11 +18,11 @@
   "devDependencies": {
     "@chromatic-com/shared-e2e": "workspace:*",
     "@rrweb/types": "2.2.2",
-    "@storybook/builder-vite": "10.6.5",
-    "@storybook/server": "10.6.5",
+    "@storybook/builder-vite": "^11.0.2",
+    "@storybook/server": "^11.0.2",
     "playwright": "^1.46.1",
     "rrweb-snapshot": "2.2.2",
-    "storybook": "10.6.5",
+    "storybook": "^11.0.2",
     "vite": "^8.0.0"
   },
   "engines": {

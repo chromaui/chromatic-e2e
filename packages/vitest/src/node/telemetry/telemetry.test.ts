@@ -1036,7 +1036,7 @@ const test = base
       },
     );
 
-    const archivesDirectory = stdout.match(/Archives saved in (.*)/m)[1].trim();
+    const archivesDirectory = stdout.match(/Archives saved in (.*)/m)![1].trim();
 
     const events = getSortedEvents(onRequest);
 

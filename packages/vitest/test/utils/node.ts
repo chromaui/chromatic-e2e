@@ -146,7 +146,7 @@ export function setupTelemetryServer(_server?: ReturnType<typeof setupServer>) {
   server.listen({ onUnhandledRequest: "warn" });
 
   server.use(
-    http.post<undefined, WireTelemetryEvent>(
+    http.post<never, WireTelemetryEvent>(
       `${TELEMETRY_URL}/telemetry/v1/vitest/events`,
       async ({ request }) => {
         onRequest(await request.json());

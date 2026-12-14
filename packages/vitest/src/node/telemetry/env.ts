@@ -21,14 +21,17 @@ export function getEnv(name: string): string | undefined {
       dotEnv = {};
     } else {
       try {
-        dotEnv = util.parseEnv(readFileSync(resolve(process.cwd(), ".env"), "utf8"));
+        dotEnv = util.parseEnv(readFileSync(resolve(process.cwd(), ".env"), "utf8")) as Record<
+          string,
+          string
+        >;
       } catch {
         dotEnv = {};
       }
     }
   }
 
-  return env[name] ?? dotEnv[name];
+  return env[name] ?? dotEnv?.[name];
 }
 
 export function resolveTelemetryOptions(): ResolvedOptions["telemetry"] {

@@ -11,7 +11,7 @@ export function isIframeSerializedNode(node: serializedNodeWithId): node is Seri
   );
 }
 
-export function isElement(node: Node | undefined): node is Element {
+export function isElement(node: Node | null | undefined): node is Element {
   return node?.nodeType === Node.ELEMENT_NODE;
 }
 

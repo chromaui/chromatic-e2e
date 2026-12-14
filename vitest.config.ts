@@ -11,13 +11,13 @@ export default defineConfig({
     onConsoleLog(log, type, entity) {
       if (
         log.startsWith("Chromatic archives directory cannot be found") &&
-        entity.type === "test" &&
+        entity?.type === "test" &&
         entity.name === "archive-storybook called with directory without chromatic-archives"
       ) {
         return false;
       }
 
-      if (log.startsWith("Example error") && entity.type === "test") {
+      if (log.startsWith("Example error") && entity?.type === "test") {
         return false;
       }
     },

@@ -45,12 +45,12 @@ export class ResourceArchiver {
    * page and we only save resources that are loaded from the same protocol/host/port combination.
    * We also skip archiving this page because we only care about resources requested by this page.
    */
-  private firstUrl: URL;
+  private firstUrl?: URL;
 
   /**
    * HTTP Basic Auth credentials to use when accessing protected resources.
    */
-  private httpCredentials: HttpCredentials;
+  private httpCredentials?: HttpCredentials;
 
   /**
    * Currently active requests
@@ -107,7 +107,7 @@ export class ResourceArchiver {
       return await this.client.send(method, params);
     } catch (error) {
       logger.log("Client error", request.url, error);
-      this.archive[request.url] = { error };
+      this.archive[request.url] = { error: error as Error };
       return null;
     }
   }
@@ -195,8 +195,8 @@ export class ResourceArchiver {
   private async handleSuccessfulResponse(
     requestPausedPayload: Pick<
       Protocol.Fetch.requestPausedPayload,
-      "request" | "requestId" | "responseStatusCode" | "responseStatusText" | "responseHeaders"
-    >,
+      "request" | "requestId" | "responseStatusText" | "responseHeaders"
+    > & { responseStatusCode: number },
     requestUrl: URL,
     isRequestFromAllowedDomain: boolean,
   ) {
@@ -221,12 +221,12 @@ export class ResourceArchiver {
     const { body, base64Encoded } = result;
 
     // If the Content-Type header is present, let's capture it.
-    const contentTypeHeader: Protocol.Fetch.HeaderEntry = responseHeaders.find(
+    const contentTypeHeader = responseHeaders?.find(
       ({ name }) => name.toLowerCase() === "content-type",
     );
 
     // No need to capture the response of the top level page request
-    const isFirstRequest = requestUrl.toString() === this.firstUrl.toString();
+    const isFirstRequest = requestUrl.toString() === this.firstUrl?.toString();
     if (isRequestFromAllowedDomain && !isFirstRequest) {
       logger.log("Archiving request", {
         url: request.url,
@@ -244,7 +244,7 @@ export class ResourceArchiver {
     } else {
       logger.log("Skipping archiving of request", {
         url: request.url,
-        firstUrl: this.firstUrl.toString(),
+        firstUrl: this.firstUrl?.toString(),
         isFirstRequest,
         isRequestFromAllowedDomain,
       });

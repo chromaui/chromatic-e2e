@@ -11,7 +11,7 @@ async function takeSnapshot() {
     recordCanvas: true,
     mirror,
     onSerialize: (node) => enhanceNode(node, mirror),
-  });
+  })!;
 
   const colorScheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 

@@ -32,7 +32,7 @@ async function takeSnapshot(
     name = nameOrTestInfo;
   } else {
     testId = nameOrTestInfo.testId;
-    const number = chromaticSnapshots.has(testId) ? chromaticSnapshots.get(testId).size + 1 : 1;
+    const number = (chromaticSnapshots.get(testId)?.size ?? 0) + 1;
     name = `Snapshot #${number}`;
   }
 
@@ -74,11 +74,13 @@ async function takeSnapshot(
   }
 
   const bufferedSnapshot = Buffer.from(JSON.stringify(domSnapshot));
-  if (!chromaticSnapshots.has(testId)) {
+  let testSnapshots = chromaticSnapshots.get(testId);
+  if (!testSnapshots) {
     // map used so the snapshots are always in order
-    chromaticSnapshots.set(testId, new Map());
+    testSnapshots = new Map();
+    chromaticSnapshots.set(testId, testSnapshots);
   }
-  chromaticSnapshots.get(testId).set(name, {
+  testSnapshots.set(name, {
     snapshot: bufferedSnapshot,
     viewport: page.viewportSize() || { width: 1280, height: 720 },
     colorScheme,

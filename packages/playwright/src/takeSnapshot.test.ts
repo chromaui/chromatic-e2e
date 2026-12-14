@@ -29,9 +29,9 @@ describe("Snapshot storage", () => {
     const fakeTestInfo = { testId: "a" };
     await takeSnapshot(fakePage, fakeTestInfo as TestInfo);
 
-    expect(chromaticSnapshots.get("a").has("Snapshot #1")).toBe(true);
-    expect(Buffer.isBuffer(chromaticSnapshots.get("a").get("Snapshot #1")?.snapshot)).toBe(true);
-    expect(chromaticSnapshots.get("a").get("Snapshot #1")?.viewport).toEqual({
+    expect(chromaticSnapshots.get("a")?.has("Snapshot #1")).toBe(true);
+    expect(Buffer.isBuffer(chromaticSnapshots.get("a")?.get("Snapshot #1")?.snapshot)).toBe(true);
+    expect(chromaticSnapshots.get("a")?.get("Snapshot #1")?.viewport).toEqual({
       width: 100,
       height: 200,
     });
@@ -45,8 +45,8 @@ describe("Snapshot storage", () => {
     await takeSnapshot(fakePage, fakeTestInfo as TestInfo);
     await takeSnapshot(fakePage, fakeTestInfo as TestInfo);
 
-    expect(chromaticSnapshots.get("a").has("Snapshot #1")).toBe(true);
-    expect(chromaticSnapshots.get("a").has("Snapshot #2")).toBe(true);
+    expect(chromaticSnapshots.get("a")?.has("Snapshot #1")).toBe(true);
+    expect(chromaticSnapshots.get("a")?.has("Snapshot #2")).toBe(true);
   });
 
   it("preserves names of snapshots when provided", async () => {
@@ -56,8 +56,8 @@ describe("Snapshot storage", () => {
     await takeSnapshot(fakePage, "first snappy", fakeTestInfo as TestInfo);
     await takeSnapshot(fakePage, "second snappy", fakeTestInfo as TestInfo);
 
-    expect(chromaticSnapshots.get("a").has("first snappy")).toBe(true);
-    expect(chromaticSnapshots.get("a").has("second snappy")).toBe(true);
+    expect(chromaticSnapshots.get("a")?.has("first snappy")).toBe(true);
+    expect(chromaticSnapshots.get("a")?.has("second snappy")).toBe(true);
   });
 
   it("captures iframe contents", async () => {
@@ -114,8 +114,8 @@ describe("Snapshot storage", () => {
     const fakeTestInfo = { testId: "multi-iframe-test" };
     await takeSnapshot(pageWithIframes, fakeTestInfo as TestInfo);
 
-    expect(chromaticSnapshots.get("multi-iframe-test").has("Snapshot #1")).toBe(true);
-    const snapshot = chromaticSnapshots.get("multi-iframe-test").get("Snapshot #1")?.snapshot;
+    expect(chromaticSnapshots.get("multi-iframe-test")?.has("Snapshot #1")).toBe(true);
+    const snapshot = chromaticSnapshots.get("multi-iframe-test")?.get("Snapshot #1")?.snapshot;
     const parsedSnapshot = JSON.parse(snapshot!.toString());
 
     const capturedIframes = parsedSnapshot.childNodes[0].childNodes;

@@ -97,7 +97,7 @@ export function chromaticPlugin(userOptions: Options = {}): Vite.Plugin {
             delay: options.delay,
             diffIncludeAntiAliasing: options.diffIncludeAntiAliasing,
             diffThreshold: options.diffThreshold,
-            disableAutoSnapshot: options.disableAutoSnapshot,
+            disableAutoSnapshot: options.disableAutoSnapshot ?? false,
             forcedColors: options.forcedColors,
             idleNetworkInterval: options.idleNetworkInterval,
             pauseAnimationAtEnd: options.pauseAnimationAtEnd,
@@ -245,7 +245,7 @@ function withErrorTracking(
   return async (context) => {
     try {
       // eslint-disable-next-line typescript/await-thenable -- this is really promise
-      return await configureVitest(context);
+      return await configureVitest?.(context);
     } catch (error) {
       _trackEvent(
         { eventType: "plugin_error", level: "error", payload: { operation: "configure", error } },

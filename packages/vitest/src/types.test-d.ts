@@ -2,6 +2,8 @@ import { takeSnapshot, waitForIdleNetwork, configure } from "@chromatic-com/vite
 import { chromaticPlugin } from "@chromatic-com/vitest/plugin";
 import { assertType, expectTypeOf, test } from "vitest";
 
+type PluginOptions = NonNullable<Parameters<typeof chromaticPlugin>[0]>;
+
 test("takeSnapshot", () => {
   expectTypeOf(takeSnapshot).toBeFunction();
   expectTypeOf(takeSnapshot).parameter(0).toEqualTypeOf<string | undefined>();
@@ -37,28 +39,28 @@ test("configure", () => {
 test("chromaticPlugin", () => {
   expectTypeOf(chromaticPlugin).toBeFunction();
 
-  expectTypeOf(chromaticPlugin).parameter(0).not.toHaveProperty("somethingThatDoesNotExist");
+  expectTypeOf<PluginOptions>().not.toHaveProperty("somethingThatDoesNotExist");
 
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("tags");
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("outputDirectory");
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("idleNetworkInterval");
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("reporter");
+  expectTypeOf<PluginOptions>().toHaveProperty("tags");
+  expectTypeOf<PluginOptions>().toHaveProperty("outputDirectory");
+  expectTypeOf<PluginOptions>().toHaveProperty("idleNetworkInterval");
+  expectTypeOf<PluginOptions>().toHaveProperty("reporter");
 
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("delay");
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("diffIncludeAntiAliasing");
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("diffThreshold");
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("disableAutoSnapshot");
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("forcedColors");
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("pauseAnimationAtEnd");
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("prefersReducedMotion");
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("resourceArchiveTimeout");
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("assetDomains");
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("cropToViewport");
-  expectTypeOf(chromaticPlugin).parameter(0).toHaveProperty("ignoreSelectors");
+  expectTypeOf<PluginOptions>().toHaveProperty("delay");
+  expectTypeOf<PluginOptions>().toHaveProperty("diffIncludeAntiAliasing");
+  expectTypeOf<PluginOptions>().toHaveProperty("diffThreshold");
+  expectTypeOf<PluginOptions>().toHaveProperty("disableAutoSnapshot");
+  expectTypeOf<PluginOptions>().toHaveProperty("forcedColors");
+  expectTypeOf<PluginOptions>().toHaveProperty("pauseAnimationAtEnd");
+  expectTypeOf<PluginOptions>().toHaveProperty("prefersReducedMotion");
+  expectTypeOf<PluginOptions>().toHaveProperty("resourceArchiveTimeout");
+  expectTypeOf<PluginOptions>().toHaveProperty("assetDomains");
+  expectTypeOf<PluginOptions>().toHaveProperty("cropToViewport");
+  expectTypeOf<PluginOptions>().toHaveProperty("ignoreSelectors");
 });
 
 test("chromaticPlugin({ reporter })", () => {
-  type Reporter = Parameters<typeof chromaticPlugin>[0]["reporter"];
+  type Reporter = PluginOptions["reporter"];
 
   assertType<Reporter>(true);
   assertType<Reporter>(false);

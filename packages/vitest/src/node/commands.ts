@@ -56,7 +56,7 @@ export function createCommands(options: ResolvedOptions) {
       id: TestID,
       snapshot: serializedNodeWithId,
       pseudoClassIds: DOMSnapshots[string]["pseudoClassIds"],
-      name: string | undefined,
+      name: string | null,
       snapshotOptions?: { isAutomaticSnapshot: boolean },
     ) {
       const entity = context.project.vitest.state.getReportedEntityById(id);
@@ -115,30 +115,29 @@ export function createCommands(options: ResolvedOptions) {
       // is shared between test cases and test files that run in same browser context.
       let resourceArchiver = resourceArchivers.get(context.sessionId);
       let networkIdleTracker = networkIdleTrackers.get(context.sessionId);
-      let cdp;
 
       if (!resourceArchiver || !networkIdleTracker) {
-        cdp = await context.provider.getCDPSession?.(context.sessionId);
+        const cdp = await context.provider.getCDPSession?.(context.sessionId);
         assert(cdp, `Unable to get CDP session for session ${context.sessionId}`);
-      }
 
-      if (!resourceArchiver) {
-        const { contextOptions }: PlaywrightProviderOptions =
-          context.project.config.browser.provider?.options ?? {};
+        if (!resourceArchiver) {
+          const { contextOptions }: PlaywrightProviderOptions =
+            context.project.config.browser.provider?.options ?? {};
 
-        resourceArchiver = new ResourceArchiver(
-          cdp,
-          options.assetDomains,
-          contextOptions?.httpCredentials,
-          new URL(context.page.url()),
-        );
+          resourceArchiver = new ResourceArchiver(
+            cdp,
+            options.assetDomains,
+            contextOptions?.httpCredentials,
+            new URL(context.page.url()),
+          );
 
-        resourceArchivers.set(context.sessionId, resourceArchiver);
-      }
+          resourceArchivers.set(context.sessionId, resourceArchiver);
+        }
 
-      if (!networkIdleTracker) {
-        networkIdleTracker = await NetworkIdleTracker.create(cdp, options.idleNetworkInterval);
-        networkIdleTrackers.set(context.sessionId, networkIdleTracker);
+        if (!networkIdleTracker) {
+          networkIdleTracker = await NetworkIdleTracker.create(cdp, options.idleNetworkInterval);
+          networkIdleTrackers.set(context.sessionId, networkIdleTracker);
+        }
       }
 
       await networkIdleTracker.watch();
@@ -264,19 +263,17 @@ export function createCommands(options: ResolvedOptions) {
 
   function withErrorTracking(_commands: typeof commands): typeof commands {
     return Object.fromEntries(
-      Object.entries(_commands).map(
-        ([name, command]: [keyof typeof _commands, BrowserCommand<any>]) => [
-          name,
-          async (context: BrowserCommandContext, ...args: unknown[]) => {
-            try {
-              return await command(context, ...args);
-            } catch (error) {
-              trackCommandFailure(name as keyof ChromaticCommands, error, context);
-              throw error;
-            }
-          },
-        ],
-      ),
+      Object.entries(_commands as Record<string, BrowserCommand<any>>).map(([name, command]) => [
+        name,
+        async (context: BrowserCommandContext, ...args: unknown[]) => {
+          try {
+            return await command(context, ...args);
+          } catch (error) {
+            trackCommandFailure(name as keyof ChromaticCommands, error, context);
+            throw error;
+          }
+        },
+      ]),
     ) as typeof commands;
   }
 

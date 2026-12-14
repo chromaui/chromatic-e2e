@@ -11,11 +11,8 @@
     "lib": ["es2023", "dom", "dom.iterable"],
     "module": "preserve",
     "skipLibCheck": true,
-    "target": "es2023",
-
-    // TODO: Enable "strict: true" and remove these:
-    "noImplicitAny": true,
-    "strictBindCallApply": true
+    "strict": true,
+    "target": "es2023"
   },
   // Root-level tooling only. Each package has its own `tsconfig.json`.
   "include": ["scripts", "*.ts"]

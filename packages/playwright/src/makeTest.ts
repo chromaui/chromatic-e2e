@@ -44,7 +44,7 @@ export const performChromaticSnapshot = async (
     // We can later snapshot them in different browsers in the cloud.
     // TODO: I'm not sure if this is the best way to detect the browser version, but
     // it seems to work
-    if (page.context().browser().browserType().name() !== "chromium") {
+    if (page.context().browser()!.browserType().name() !== "chromium") {
       await use();
       return;
     }

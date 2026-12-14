@@ -95,7 +95,7 @@ export interface ResolvedOptions
   extends
     Required<Pick<Options, ResolvedOptionKeys>>,
     Pick<Options, UnresolvedOptionKeys | "reporter"> {
-  reporter: Required<Exclude<Options["reporter"], boolean>>;
+  reporter: Required<Exclude<Options["reporter"], boolean | undefined>>;
 
   telemetry: {
     /**

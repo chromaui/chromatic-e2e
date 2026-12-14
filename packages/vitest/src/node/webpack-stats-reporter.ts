@@ -111,7 +111,7 @@ export class WebpackStatsReporter implements Reporter {
     this.moduleIdsToStoryFiles.clear();
   }
 
-  async onTestRunEnd(testModules: TestModule[]) {
+  async onTestRunEnd(testModules: readonly TestModule[]) {
     try {
       await this.writePreviewStats(testModules);
     } catch (error) {
@@ -132,7 +132,7 @@ export class WebpackStatsReporter implements Reporter {
   /**
    * Generate `preview-stats.json` from collected Story files and their dependent test modules
    */
-  private async writePreviewStats(testModules: TestModule[]) {
+  private async writePreviewStats(testModules: readonly TestModule[]) {
     const statsMap = new Map<Module["id"], Module>();
 
     // Add `vite-app.js` → `storybook-stories.js`
@@ -195,7 +195,7 @@ export class WebpackStatsReporter implements Reporter {
         statsMap,
         vite.moduleGraph,
         vite.config.cacheDir,
-        new Set<Vite.ModuleNode["id"]>(),
+        new Set<NonNullable<Vite.ModuleNode["id"]>>(),
         additionalModules,
       );
     }
@@ -212,11 +212,11 @@ export class WebpackStatsReporter implements Reporter {
   }
 
   private addModule(
-    id: Vite.ModuleNode["id"],
+    id: NonNullable<Vite.ModuleNode["id"]>,
     statsMap: Map<Module["id"], Module>,
     moduleGraph: Vite.ModuleGraph,
-    cacheDir: Vite.UserConfig["cacheDir"],
-    visited: Set<Vite.ModuleNode["id"]>,
+    cacheDir: Vite.ResolvedConfig["cacheDir"],
+    visited: Set<NonNullable<Vite.ModuleNode["id"]>>,
     additionalModules: { id: string; isInModuleGraph?: boolean }[] = [],
   ) {
     if (visited.has(id)) {
@@ -232,6 +232,8 @@ export class WebpackStatsReporter implements Reporter {
       );
     }
 
+    // Modules returned by `getModuleById` always have an `id`
+    const modId = mod.id ?? id;
     const importedModules = [...additionalModules];
 
     for (const imported of mod.importedModules) {
@@ -275,11 +277,11 @@ export class WebpackStatsReporter implements Reporter {
       const entry = statsMap.get(depId);
 
       if (!entry) {
-        statsMap.set(depId, this.createStatsMapModule(depId, [mod.id]));
+        statsMap.set(depId, this.createStatsMapModule(depId, [modId]));
         continue;
       }
 
-      const moduleName = this.normalize(mod.id);
+      const moduleName = this.normalize(modId);
 
       if (!entry.reasons.find((reason) => reason.moduleName === moduleName)) {
         entry.reasons.push({ moduleName });
@@ -330,15 +332,15 @@ function isWebpackStatsReporter(
  */
 function resolveOptimizedDependencySources(
   mod: Vite.ModuleNode,
-  cacheDir: Vite.UserConfig["cacheDir"],
-  visited: Set<Vite.ModuleNode["id"]>,
+  cacheDir: Vite.ResolvedConfig["cacheDir"],
+  visited: Set<NonNullable<Vite.ModuleNode["id"]>>,
 ): { id: string; isInModuleGraph: boolean }[] {
-  if (visited.has(mod.id)) {
+  if (mod.id == null || visited.has(mod.id)) {
     return [];
   }
   visited.add(mod.id);
 
-  const sources = getChunkSources(mod, cacheDir).map((id) => ({
+  const sources = getChunkSources(mod.id, mod.transformResult?.map, cacheDir).map((id) => ({
     id,
 
     // These entries are not in module graph as they were bundled
@@ -370,8 +372,12 @@ function resolveOptimizedDependencySources(
   return sources;
 }
 
-function getChunkSources(mod: Vite.ModuleNode, cacheDir: Vite.UserConfig["cacheDir"]) {
-  const sources = resolveMapSources(mod, mod.transformResult?.map, cacheDir);
+function getChunkSources(
+  id: NonNullable<Vite.ModuleNode["id"]>,
+  transformMap: unknown,
+  cacheDir: Vite.ResolvedConfig["cacheDir"],
+) {
+  const sources = resolveMapSources(id, transformMap, cacheDir);
 
   if (sources.length) {
     return sources;
@@ -380,18 +386,18 @@ function getChunkSources(mod: Vite.ModuleNode, cacheDir: Vite.UserConfig["cacheD
   // Transform result doesn't always hold a source map.
   // Fallback to check if file system has one.
   try {
-    const diskMap = JSON.parse(readFileSync(`${mod.id.split("?")[0]}.map`, "utf-8"));
+    const diskMap = JSON.parse(readFileSync(`${id.split("?")[0]}.map`, "utf-8"));
 
-    return resolveMapSources(mod, diskMap, cacheDir);
+    return resolveMapSources(id, diskMap, cacheDir);
   } catch {
     return [];
   }
 }
 
 function resolveMapSources(
-  mod: Vite.ModuleNode,
+  id: NonNullable<Vite.ModuleNode["id"]>,
   map: unknown,
-  cacheDir: Vite.UserConfig["cacheDir"],
+  cacheDir: Vite.ResolvedConfig["cacheDir"],
 ): string[] {
   if (!map || typeof map !== "object" || !("sources" in map) || !Array.isArray(map.sources)) {
     return [];
@@ -402,7 +408,7 @@ function resolveMapSources(
       return [];
     }
 
-    const resolved = resolve(dirname(mod.id), source).replaceAll(sep, "/");
+    const resolved = resolve(dirname(id), source).replaceAll(sep, "/");
 
     // Sources must point outside the cache directory — e.g. an identity
     // sourcemap points the chunk back at itself, which is not a real source

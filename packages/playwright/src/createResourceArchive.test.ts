@@ -39,7 +39,13 @@ const anotherExternalImg = "anotherone";
 const pathToResponseInfo = {
   "/": {
     content: ({ query: { inject = "" } }: Request) =>
-      indexHtml.replace("</body>", `${[].concat(inject).map(decodeURIComponent).join("")}</body>`),
+      indexHtml.replace(
+        "</body>",
+        `${([] as string[])
+          .concat(inject as string | string[])
+          .map(decodeURIComponent)
+          .join("")}</body>`,
+      ),
     mimeType: "text/html",
   },
   "/style.css": {

@@ -54,7 +54,7 @@ export class DOMSnapshot {
       );
     }
 
-    if (isIframeSerializedNode(node)) {
+    if (isIframeSerializedNode(node) && node.contentDocument) {
       node.contentDocument = await this.mapNode(node.contentDocument, sourceMap);
     }
 
@@ -64,9 +64,9 @@ export class DOMSnapshot {
   private mapNodeAttributes(node: serializedNodeWithId, sourceMap: Map<string, string>) {
     if (node.type === NodeType.Element) {
       if (node.attributes.src) {
-        const sourceVal = node.attributes.src as string;
-        if (sourceMap.has(sourceVal)) {
-          node.attributes.src = sourceMap.get(sourceVal);
+        const mappedSrc = sourceMap.get(node.attributes.src as string);
+        if (mappedSrc !== undefined) {
+          node.attributes.src = mappedSrc;
         }
       }
 
@@ -91,9 +91,9 @@ export class DOMSnapshot {
         // in the source map lookup. We'll remove it to do the lookup and add it back
         // onto the found value.
         const hrefValAndAnchor = hrefVal.split("#");
-        const hrefValWithoutAnchor = hrefValAndAnchor[0];
-        if (sourceMap.has(hrefValWithoutAnchor)) {
-          hrefValAndAnchor[0] = sourceMap.get(hrefValWithoutAnchor);
+        const mappedHref = sourceMap.get(hrefValAndAnchor[0]);
+        if (mappedHref !== undefined) {
+          hrefValAndAnchor[0] = mappedHref;
           node.attributes.href = hrefValAndAnchor.join("#");
         }
       }
@@ -131,7 +131,7 @@ export class DOMSnapshot {
   private mapPictureElement(node: serializedElementNodeWithId, sourceMap: Map<string, string>) {
     const allSourceUrls: string[] = node.childNodes
       .filter((element) => this.isSourceElement(element))
-      .map((childNode: serializedElementNodeWithId) => {
+      .map((childNode) => {
         // there can be multiple values in a single srcset, extract all of them
         const sourceSetValues = srcset.parse(
           (childNode.attributes?.srcset as string | undefined) ?? "",
@@ -160,13 +160,15 @@ export class DOMSnapshot {
         // we're assuming that whatever was archived is an image URL
         // this should be the case (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#srcset),
         // but noting it here as it'a an assumption
-        imageElement.attributes.src = sourceMap.get(matchingUrl);
+        imageElement.attributes.src = sourceMap.get(matchingUrl)!;
         this.removeResponsiveImageAttributes(imageElement.attributes);
       }
     }
   }
 
-  private isSourceElement(childNode: serializedNodeWithId) {
+  private isSourceElement(
+    childNode: serializedNodeWithId,
+  ): childNode is serializedElementNodeWithId & serializedNodeWithId {
     return childNode.type === NodeType.Element && childNode.tagName === "source";
   }
 
@@ -183,11 +185,8 @@ export class DOMSnapshot {
 
   private mapCssUrls(cssText: string, sourceMap: Map<string, string>) {
     return cssText.replace(CSS_URL_REGEX, (match, fullUrl) => {
-      let cssUrl = match;
-      if (sourceMap.has(fullUrl)) {
-        cssUrl = match.replace(fullUrl, sourceMap.get(fullUrl));
-      }
-      return cssUrl;
+      const mappedUrl = sourceMap.get(fullUrl);
+      return mappedUrl === undefined ? match : match.replace(fullUrl, mappedUrl);
     });
   }
 

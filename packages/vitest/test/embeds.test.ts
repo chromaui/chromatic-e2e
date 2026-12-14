@@ -67,7 +67,7 @@ locators.extend({
       "background-color": this.__getBody()
         .element()
         .computedStyleMap()
-        .get("background-color")
+        .get("background-color")!
         .toString(),
     };
   },

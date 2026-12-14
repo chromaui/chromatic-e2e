@@ -353,7 +353,7 @@ test("TurboSnap enabled, sharded run", async () => {
     );
 
     if (!blobReportsDir) {
-      const filename = stdout.match(/blob report written to (.*)/m)[1];
+      const filename = stdout.match(/blob report written to (.*)/m)![1];
       blobReportsDir = dirname(filename);
     }
 
@@ -774,7 +774,7 @@ test("TurboSnap disabled", async () => {
   try {
     readStats(root);
   } catch (e) {
-    error = e.message;
+    error = (e as Error).message;
   }
 
   expect(error).toContain("ENOENT: no such file or directory");

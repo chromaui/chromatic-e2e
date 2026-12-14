@@ -56,7 +56,7 @@ export async function trackCliEvent<T extends EventType = EventType>(
 
   let telemetryMetadata = session.telemetryMetadata;
 
-  if (session.telemetryMetadata === undefined) {
+  if (telemetryMetadata === undefined) {
     telemetryMetadata = await readTelemetryMetadata(options.outputDirectory);
     session.telemetryMetadata = telemetryMetadata;
 

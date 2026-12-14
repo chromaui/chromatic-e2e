@@ -1,5 +1,11 @@
 # chromatic-cypress
 
+## 1.1.2
+
+### Patch Changes
+
+- 5101534: Fix: Keep `var()` shorthands overridden by a later longhand in `<style>` elements
+
 ## 1.1.1
 
 ### Patch Changes

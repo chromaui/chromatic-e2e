@@ -12,17 +12,17 @@
   },
   "type": "module",
   "scripts": {
-    "build": "storybook build --config-dir .storybook --output-dir dist/storybook-static --disable-telemetry && node scripts/minify-manager.ts && node scripts/remove-unused-assets.ts",
+    "build": "storybook build --config-dir .storybook --output-dir dist/storybook-static --disable-telemetry && node scripts/minify-manager.ts",
     "test:unit": "pnpm --filter @chromaui/chromatic-e2e run test:unit --project \"Archive Storybook\""
   },
   "devDependencies": {
     "@chromatic-com/shared-e2e": "workspace:*",
     "@rrweb/types": "2.2.2",
-    "@storybook/builder-vite": "^11.0.2",
-    "@storybook/server": "^11.0.2",
+    "@storybook/builder-vite": "https://pkg.pr.new/storybookjs/storybook/@storybook/builder-vite@bc7d455",
+    "@storybook/server": "https://pkg.pr.new/storybookjs/storybook/@storybook/server@bc7d455",
     "playwright": "^1.46.1",
     "rrweb-snapshot": "2.2.2",
-    "storybook": "^11.0.2",
+    "storybook": "https://pkg.pr.new/storybookjs/storybook@bc7d455",
     "vite": "^8.0.0"
   },
   "engines": {

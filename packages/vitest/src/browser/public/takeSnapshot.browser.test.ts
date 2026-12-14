@@ -1,3 +1,4 @@
+import { type serializedNodeWithId } from "@rrweb/types";
 import { beforeEach, describe, expect, inject, test, vi } from "vitest";
 import { commands, page } from "vitest/browser";
 
@@ -132,6 +133,45 @@ test("blob URLs are replaced with data URLs", async ({ task }) => {
   expect(img.src).toMatch(/^blob:/);
 });
 
+// https://github.com/chromaui/chromatic-e2e/issues/458
+test("keeps var() shorthand overridden by a later longhand in <style>", async ({ task }) => {
+  const css = `.var-shorthand { --color: blue; background: var(--color); background-size: 200%; }`;
+
+  const style = document.createElement("style");
+  style.textContent = css;
+  document.body.appendChild(style);
+
+  // Browser's CSSOM serializes the shorthand into empty longhands, e.g. "background-image: ;"
+  expect(style.sheet?.cssRules[0].cssText).toMatch(/:\s*;/);
+
+  await takeSnapshot("example");
+
+  const snapshots = await commands.__chromatic_getSnapshots(task.id);
+  const cssText = findStyleCssText(snapshots.example.snapshot, ".var-shorthand");
+
+  expect(cssText).toContain("background: var(--color)");
+  expect(cssText).toContain("background-size: 200%");
+  expect(cssText).not.toMatch(/:\s*;/);
+});
+
+test("keeps serialized <style> when its rules have changed since parsing", async ({ task }) => {
+  const css = `.var-shorthand-modified { background: var(--color); background-size: 200%; }`;
+
+  const style = document.createElement("style");
+  style.textContent = css;
+  document.body.appendChild(style);
+
+  // Source text no longer represents the stylesheet
+  style.sheet?.insertRule(".inserted-rule { color: red; }");
+
+  await takeSnapshot("example");
+
+  const snapshots = await commands.__chromatic_getSnapshots(task.id);
+  const cssText = findStyleCssText(snapshots.example.snapshot, ".var-shorthand-modified");
+
+  expect(cssText).toContain(".inserted-rule { color: red; }");
+});
+
 test("saves adopted stylesheets of shadow DOM", async ({ task }) => {
   const host = document.createElement("div");
   host.id = "shadow-host";
@@ -230,6 +270,26 @@ describe("snapshot failure tracking", () => {
     });
   });
 });
+
+function findStyleCssText(node: serializedNodeWithId, selector: string): string | undefined {
+  if ("tagName" in node && node.tagName === "style") {
+    const cssText = node.attributes._cssText;
+
+    if (typeof cssText === "string" && cssText.includes(selector)) {
+      return cssText;
+    }
+  }
+
+  if ("childNodes" in node) {
+    for (const child of node.childNodes) {
+      const result = findStyleCssText(child, selector);
+
+      if (result) {
+        return result;
+      }
+    }
+  }
+}
 
 type SnapshotNode = {
   tagName?: string;

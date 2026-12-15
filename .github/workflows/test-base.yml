@@ -40,6 +40,7 @@ jobs:
         run: |
           pnpm lint
           pnpm publint
+          pnpm knip
 
       - name: Run Typecheck
         run: pnpm typecheck

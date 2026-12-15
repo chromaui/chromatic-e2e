@@ -8,7 +8,7 @@
  * Storybook's `--stats-json [directory]`: it would take `--quiet` as the value of `--stats-json --quiet`.
  */
 
-export const LOG_LEVELS = ["trace", "debug", "info", "warn", "error", "silent"] as const;
+const LOG_LEVELS = ["trace", "debug", "info", "warn", "error", "silent"] as const;
 export type LogLevel = (typeof LOG_LEVELS)[number];
 
 export interface Flag {

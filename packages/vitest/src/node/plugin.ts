@@ -18,8 +18,8 @@ import {
   trackEvent as _trackEvent,
   type EventType,
   type TelemetryEvent,
+  TelemetryReporter,
 } from "./telemetry";
-import { TelemetryReporter } from "./telemetry";
 import { mergePreviewStats, WebpackStatsReporter } from "./webpack-stats-reporter";
 
 const DEFAULT_TAG_DESCRIPTION = "Visual Regression Tests for `@chromatic-com/vitest`";
@@ -97,7 +97,7 @@ export function chromaticPlugin(userOptions: Options = {}): Vite.Plugin {
             delay: options.delay,
             diffIncludeAntiAliasing: options.diffIncludeAntiAliasing,
             diffThreshold: options.diffThreshold,
-            disableAutoSnapshot: options.disableAutoSnapshot,
+            disableAutoSnapshot: options.disableAutoSnapshot ?? false,
             forcedColors: options.forcedColors,
             idleNetworkInterval: options.idleNetworkInterval,
             pauseAnimationAtEnd: options.pauseAnimationAtEnd,
@@ -244,8 +244,8 @@ function withErrorTracking(
 ): Vite.Plugin["configureVitest"] {
   return async (context) => {
     try {
-      // oxlint-disable-next-line typescript/await-thenable -- this is really promise
-      return await configureVitest(context);
+      // eslint-disable-next-line typescript/await-thenable -- this is really promise
+      return await configureVitest?.(context);
     } catch (error) {
       _trackEvent(
         { eventType: "plugin_error", level: "error", payload: { operation: "configure", error } },

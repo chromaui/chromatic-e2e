@@ -62,7 +62,7 @@ export function truncateFileName(
   const decoder = new TextDecoder();
 
   const filePathParts = filePath.split("/");
-  const fileName = filePathParts.pop();
+  const fileName = filePathParts.pop() ?? "";
 
   const fileNameByteArray = encoder.encode(fileName);
   if (fileNameByteArray.byteLength <= maxByteLength) {

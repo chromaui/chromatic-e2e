@@ -10,6 +10,10 @@ export function viewportToString(viewport: Viewport) {
 
 export function parseViewport(viewportString: string): Viewport {
   const matcher = viewportString.match(/w(\d+)h(\d+)/);
+  if (!matcher) {
+    throw new Error(`Invalid viewport string: ${viewportString}`);
+  }
+
   return {
     width: Number(matcher[1]),
     height: Number(matcher[2]),

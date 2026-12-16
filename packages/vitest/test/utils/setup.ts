@@ -38,7 +38,7 @@ expect.addSnapshotSerializer({
 // Remove stack traces from snapshots
 expect.addSnapshotSerializer({
   test: (val: unknown) => {
-    return val && typeof val === "string" && val.includes("❯") && val.includes("node_modules");
+    return typeof val === "string" && val.includes("❯") && val.includes("node_modules");
   },
 
   serialize: (val: string, config, indentation, depth, refs, printer) => {

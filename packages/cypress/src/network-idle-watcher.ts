@@ -8,7 +8,7 @@ export class NetworkIdleWatcher {
 
   private idleTimer: NodeJS.Timeout | null = null;
 
-  private exitIdleOnResponse: () => void | null = null;
+  private exitIdleOnResponse: (() => void) | null = null;
 
   async idle() {
     return new Promise((resolve, reject) => {
@@ -35,7 +35,7 @@ export class NetworkIdleWatcher {
     this.numInFlightRequests -= 1;
     // resolve immediately if the in-flight request amount is now zero
     if (this.numInFlightRequests === 0) {
-      clearTimeout(this.idleTimer);
+      clearTimeout(this.idleTimer ?? undefined);
       this.exitIdleOnResponse?.();
     }
   }

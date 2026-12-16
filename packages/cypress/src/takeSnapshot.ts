@@ -2,7 +2,7 @@ import { enhanceNode } from "@chromatic-com/shared-e2e/utils/rrweb-snapshot";
 import type { serializedNodeWithId } from "@rrweb/types";
 import { createMirror, snapshot } from "rrweb-snapshot";
 
-import { CypressSnapshot } from "./types";
+import { type CypressSnapshot } from "./types";
 
 export const takeSnapshot = (
   doc: Document,

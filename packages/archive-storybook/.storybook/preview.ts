@@ -154,28 +154,35 @@ function createAfterAppend(snapshot: serializedNodeWithId, mirror: Mirror) {
 
     const serializedNode = findNodeById(snapshot, id);
 
-    if (!isIframeSerializedNode(serializedNode)) {
+    if (!serializedNode || !isIframeSerializedNode(serializedNode)) {
       return;
     }
 
+    // `isIframeSerializedNode` checks that `contentDocument` is present
+    const contentDocument = serializedNode.contentDocument!;
+
     node.onload = () => {
+      const doc = node.contentDocument;
+
+      if (!doc) {
+        return;
+      }
+
       const mirror = createMirror();
 
-      rebuild(serializedNode.contentDocument, {
-        doc: node.contentDocument,
+      rebuild(contentDocument, {
+        doc,
         mirror,
         cache: createCache(),
 
         // Recursively build iframes within iframes
-        afterAppend: createAfterAppend(serializedNode.contentDocument, mirror),
+        afterAppend: createAfterAppend(contentDocument, mirror),
         UNSAFE_allowUnprotectedRebuild: true,
       });
 
-      if (node.contentDocument) {
-        addPseudoClassSelectors(node.contentDocument);
-      }
+      addPseudoClassSelectors(doc);
 
-      for (const [className, ids] of Object.entries(serializedNode.pseudoClassIds)) {
+      for (const [className, ids] of Object.entries(serializedNode.pseudoClassIds ?? {})) {
         for (const id of ids) {
           const el = mirror.getNode(id);
 

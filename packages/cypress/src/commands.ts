@@ -1,5 +1,5 @@
 import { takeSnapshot as takeChromaticSnapshot } from "./takeSnapshot";
-import { CypressSnapshot } from "./types";
+import { type CypressSnapshot } from "./types";
 
 /**
  * Custom commands added to `cy` by `@chromatic-com/cypress/support`.
@@ -37,16 +37,16 @@ Cypress.Commands.add("takeSnapshot", (name?: string) => {
     cy.document().then((doc) => {
       // here, handle the source map
 
-      cy.wrap(takeChromaticSnapshot(doc, viewport, colorScheme, true)).then(
-        (manualSnapshot: CypressSnapshot) => {
-          // reassign manualSnapshots so it includes this new snapshot
-          cy.get("@manualSnapshots")
-            .then((snapshots: CypressSnapshot[]) => {
-              return [...snapshots, { ...manualSnapshot, name }];
-            })
-            .as("manualSnapshots");
-        },
-      );
+      cy.wrap<Promise<CypressSnapshot | null>, CypressSnapshot | null>(
+        takeChromaticSnapshot(doc, viewport, colorScheme, true),
+      ).then((manualSnapshot) => {
+        // reassign manualSnapshots so it includes this new snapshot
+        cy.get("@manualSnapshots")
+          .then((snapshots: CypressSnapshot[]) => {
+            return [...snapshots, { ...manualSnapshot, name }];
+          })
+          .as("manualSnapshots");
+      });
     });
   });
 });

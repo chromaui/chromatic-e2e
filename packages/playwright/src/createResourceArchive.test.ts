@@ -1,8 +1,8 @@
-import { Server } from "node:http";
+import { type Server } from "node:http";
 
 import { logger } from "@chromatic-com/shared-e2e";
 import express, { type Request } from "express";
-import { Browser, chromium, Page } from "playwright";
+import { type Browser, chromium, type Page } from "playwright";
 import { dedent } from "ts-dedent";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -39,7 +39,13 @@ const anotherExternalImg = "anotherone";
 const pathToResponseInfo = {
   "/": {
     content: ({ query: { inject = "" } }: Request) =>
-      indexHtml.replace("</body>", `${[].concat(inject).map(decodeURIComponent).join("")}</body>`),
+      indexHtml.replace(
+        "</body>",
+        `${([] as string[])
+          .concat(inject as string | string[])
+          .map(decodeURIComponent)
+          .join("")}</body>`,
+      ),
     mimeType: "text/html",
   },
   "/style.css": {

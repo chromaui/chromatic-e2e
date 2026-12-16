@@ -117,7 +117,8 @@ export class ArchiveFile {
     // Add an extension if needed
     let nameWithExtension = pathname;
     if (!path.extname(nameWithExtension)) {
-      const fileExtension = mime.getExtension(this.response.contentType) || "tmp";
+      const fileExtension =
+        (this.response.contentType && mime.getExtension(this.response.contentType)) || "tmp";
       nameWithExtension = `${pathname}.${fileExtension}`;
     }
 

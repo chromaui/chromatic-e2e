@@ -6,7 +6,6 @@ import { networkInterfaces } from "node:os";
 import path from "node:path";
 import { pipeline } from "node:stream/promises";
 
-// @ts-expect-error -- untyped
 import mime from "mime";
 
 import { archivesDir as resolveArchivesDir, checkArchivesDirExists } from "../utils/filePaths";

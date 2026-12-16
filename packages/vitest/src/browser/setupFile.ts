@@ -79,10 +79,9 @@ afterEach<InternalTestContext>(async ({ task }) => {
     __chromatic_options: options,
     __chromatic_pendingTakeSnapshots: pendingTakeSnapshots,
     __chromatic_isRegistered: isRegistered,
-    __chromatic_options: testOptions,
   } = task.meta;
 
-  if (!isRegistered) {
+  if (!isRegistered || !options) {
     return;
   }
 
@@ -90,9 +89,13 @@ afterEach<InternalTestContext>(async ({ task }) => {
     throw new PendingSnapshotsError(pendingTakeSnapshots);
   }
 
-  if (testOptions.resourceArchiveTimeout !== 0) {
+  // `configure()` during test run may have reset it to `undefined`, so fall back to plugin's resolved value
+  const resourceArchiveTimeout =
+    options.resourceArchiveTimeout ?? inject("__chromatic_options").resourceArchiveTimeout;
+
+  if (resourceArchiveTimeout !== 0) {
     await document.fonts.ready;
-    await waitForIdleNetwork(testOptions.resourceArchiveTimeout, { _internal: true });
+    await waitForIdleNetwork(resourceArchiveTimeout, { _internal: true });
   }
 
   // Take automatic snapshot

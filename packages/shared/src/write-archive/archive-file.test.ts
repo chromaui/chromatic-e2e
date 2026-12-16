@@ -79,7 +79,7 @@ describe("ArchiveFile", () => {
     });
 
     it("adds a default tmp file extension when response has no content type", () => {
-      const noContentType = { ...response };
+      const noContentType: ArchiveResponse & { contentType?: string } = { ...response };
       delete noContentType.contentType;
 
       const archiveFile = createArchiveFile(

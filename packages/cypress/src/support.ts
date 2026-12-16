@@ -2,7 +2,7 @@ import "./commands";
 
 export type { ChromaticCommands } from "./commands";
 import { takeSnapshot } from "./takeSnapshot";
-import { CypressSnapshot } from "./types";
+import { type CypressSnapshot } from "./types";
 
 const buildChromaticParams = (expose: Cypress.Cypress["expose"]) => ({
   ...(expose("diffThreshold") && {
@@ -57,32 +57,32 @@ afterEach(() => {
 
     // can we be sure this always fires after all the requests are back?
     cy.document().then((doc) => {
-      cy.wrap(takeSnapshot(doc, viewport, colorScheme)).then(
-        (automaticSnapshot: CypressSnapshot) => {
-          cy.get("@manualSnapshots").then((manualSnapshots = []) => {
-            cy.url().then((url) => {
-              // pass the snapshot to the server to write to disk
-              cy.task("prepareArchives", {
-                action: "save-archives",
-                payload: {
-                  testTitlePath: [
-                    // @ts-expect-error relativeToCommonRoot is on spec (but undocumented)
-                    Cypress.spec.relativeToCommonRoot,
-                    ...Cypress.currentTest.titlePath,
-                  ],
-                  domSnapshots: [
-                    ...manualSnapshots,
-                    ...(automaticSnapshot ? [automaticSnapshot] : []),
-                  ],
-                  chromaticStorybookParams: buildChromaticParams(Cypress.expose.bind(Cypress)),
-                  pageUrl: url,
-                  outputDir: Cypress.config("downloadsFolder"),
-                },
-              });
+      cy.wrap<Promise<CypressSnapshot | null>, CypressSnapshot | null>(
+        takeSnapshot(doc, viewport, colorScheme),
+      ).then((automaticSnapshot) => {
+        cy.get("@manualSnapshots").then((manualSnapshots = []) => {
+          cy.url().then((url) => {
+            // pass the snapshot to the server to write to disk
+            cy.task("prepareArchives", {
+              action: "save-archives",
+              payload: {
+                testTitlePath: [
+                  // @ts-expect-error relativeToCommonRoot is on spec (but undocumented)
+                  Cypress.spec.relativeToCommonRoot,
+                  ...Cypress.currentTest.titlePath,
+                ],
+                domSnapshots: [
+                  ...manualSnapshots,
+                  ...(automaticSnapshot ? [automaticSnapshot] : []),
+                ],
+                chromaticStorybookParams: buildChromaticParams(Cypress.expose.bind(Cypress)),
+                pageUrl: url,
+                outputDir: Cypress.config("downloadsFolder"),
+              },
             });
           });
-        },
-      );
+        });
+      });
     });
   });
 });

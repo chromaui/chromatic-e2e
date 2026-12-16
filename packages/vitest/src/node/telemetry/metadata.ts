@@ -61,7 +61,7 @@ function hash(value: string): string {
   return createHash("sha256").update(`chromatic-vitest-telemetry-v1:${value}`).digest("hex");
 }
 
-export function getChromaticVersion(root: string) {
+export function getChromaticVersion(root: string): string {
   try {
     const require = createRequire(join(root, "package.json"));
     return require("chromatic/package.json").version || "unknown";

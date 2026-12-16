@@ -1,13 +1,13 @@
 import {
   ResourceArchiver,
   writeTestResult,
-  ChromaticStorybookParameters,
-  ResourceArchive,
-  Viewport,
+  type ChromaticStorybookParameters,
+  type ResourceArchive,
+  type Viewport,
 } from "@chromatic-com/shared-e2e";
 import CDP, { Version } from "chrome-remote-interface";
 
-import { CypressSnapshot } from "./types";
+import { type CypressSnapshot } from "./types";
 
 interface WriteParams {
   testTitlePath: string[];
@@ -54,7 +54,7 @@ const writeArchives = async ({
 // each time a test completes, we'll save to disk whatever archives are there at that point.
 // This should be safe since the same resource from the same URL should be the same during the entire test run.
 // Cypress doesn't give us a way to share variables between the "before test" and "after test" lifecycle events on the server.
-let resourceArchiver: ResourceArchiver = null;
+let resourceArchiver: ResourceArchiver | null = null;
 
 let host = "";
 let port = 0;
@@ -87,6 +87,10 @@ const setupNetworkListener = async ({
 
 const saveArchives = (archiveInfo: WriteParams) => {
   return new Promise((resolve) => {
+    if (!resourceArchiver) {
+      throw new Error("Resource archiver has not been initialized");
+    }
+
     // the resourceArchiver's archives come from the server, everything else (DOM snapshots, test info, etc) comes from the browser
     // notice we're not calling + awaiting resourceArchiver.idle() here...
     // that's because in Cypress, cy.visit() waits until all resources have loaded before finishing
@@ -143,8 +147,12 @@ export const onBeforeBrowserLaunch = (
     const entry = process.env.ELECTRON_EXTRA_LAUNCH_ARGS.split(" ").find((item) =>
       item.startsWith("--remote-debugging-port"),
     );
-    [, portString] = entry.split("=");
-  } else {
+    if (entry) {
+      [, portString] = entry.split("=");
+    }
+  }
+
+  if (!portString) {
     throw new Error(
       "Please provide a port number \nExample: ELECTRON_EXTRA_LAUNCH_ARGS=--remote-debugging-port=<port-number> yarn cypress run",
     );

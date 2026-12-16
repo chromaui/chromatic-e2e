@@ -49,7 +49,6 @@
     "@rrweb/types": "2.2.2",
     "express": "^4.18.2",
     "playwright": "^1.46.1",
-    "playwright-core": "^1.46.1",
     "ts-dedent": "^2.2.0",
     "tsdown": "^0.22.14",
     "typescript": "^5.9.3"

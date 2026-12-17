@@ -138,9 +138,49 @@ const renderToCanvas: RenderToCanvas<RRWebFramework> = async (context) => {
   // assignment above, as it re-creates the stylesheets of <head>.
   addPseudoClassSelectors(document);
 
+  // Fonts can change the size of the scrollable content
+  await document.fonts.ready;
+  restoreScrollPositions(document, mirror);
+
   context.showMain();
   return () => {}; // We can't really cleanup
 };
+
+/**
+ * Restores the captured scroll positions of nested scroll containers.
+ *
+ * `rebuild()` sets them while the rebuilt `<html>` is not yet in the document. Elements without
+ * layout cannot scroll, so the positions are reset to zero. Set them again once the rebuilt
+ * document is attached and styled.
+ *
+ * The scroll position of the page itself, captured on `<html>` and `<body>`, is not restored.
+ * See https://github.com/chromaui/chromatic-e2e/issues/453
+ */
+function restoreScrollPositions(doc: Document, mirror: Mirror) {
+  for (const id of mirror.getIds()) {
+    const node = mirror.getNode(id);
+
+    if (!isElement(node) || node === doc.documentElement || node === doc.body) {
+      continue;
+    }
+
+    const meta = mirror.getMeta(node);
+
+    if (meta?.type !== NodeType.Element) {
+      continue;
+    }
+
+    const { rr_scrollLeft, rr_scrollTop } = meta.attributes;
+
+    if (typeof rr_scrollLeft === "number") {
+      node.scrollLeft = rr_scrollLeft;
+    }
+
+    if (typeof rr_scrollTop === "number") {
+      node.scrollTop = rr_scrollTop;
+    }
+  }
+}
 
 function createAfterAppend(snapshot: serializedNodeWithId, mirror: Mirror) {
   return function afterAppend(node: Node, id: number) {

@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+
+      #pane {
+        width: 280px;
+        height: 160px;
+        overflow: auto;
+        border: 2px solid black;
+      }
+
+      #content {
+        position: relative;
+        width: 900px;
+        height: 1600px;
+        background: whitesmoke;
+      }
+
+      #content > div {
+        position: absolute;
+        width: 260px;
+        padding: 10px;
+        font-weight: bold;
+        color: white;
+      }
+
+      #start {
+        top: 0;
+        left: 0;
+        background: red;
+      }
+
+      #target {
+        top: 600px;
+        left: 240px;
+        background: green;
+      }
+    </style>
+  </head>
+  <body>
+    <p>The nested scroll container below should show the green box, not the red one.</p>
+
+    <div id="pane">
+      <div id="content">
+        <div id="start">Not scrolled</div>
+        <div id="target">Scrolled to 600x240</div>
+      </div>
+    </div>
+  </body>
+</html>

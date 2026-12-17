@@ -91,6 +91,7 @@ function testServerProxy() {
     "canvas",
     "amd",
     "css-pseudo-states",
+    "scroll-containers",
     "color-scheme",
     "@fz",
     "embeds",

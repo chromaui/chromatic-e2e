@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600">
+  <rect width="900" height="1600" fill="whitesmoke" />
+  <rect width="280" height="40" fill="red" />
+  <rect x="240" y="600" width="280" height="40" fill="green" />
+</svg>

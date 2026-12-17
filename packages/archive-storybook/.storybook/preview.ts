@@ -140,7 +140,7 @@ const renderToCanvas: RenderToCanvas<RRWebFramework> = async (context) => {
 
   // Fonts can change the size of the scrollable content
   await document.fonts.ready;
-  restoreScrollPositions(document, mirror);
+  await restoreScrollPositions(document, mirror);
 
   context.showMain();
   return () => {}; // We can't really cleanup
@@ -151,26 +151,33 @@ const renderToCanvas: RenderToCanvas<RRWebFramework> = async (context) => {
  *
  * `rebuild()` sets them while the rebuilt `<html>` is not yet in the document. Elements without
  * layout cannot scroll, so the positions are reset to zero. Set them again once the rebuilt
- * document is attached and styled.
+ * document is attached and styled, and the images inside the scroll container have loaded.
  *
  * The scroll position of the page itself, captured on `<html>` and `<body>`, is not restored.
  * See https://github.com/chromaui/chromatic-e2e/issues/453
  */
-function restoreScrollPositions(doc: Document, mirror: Mirror) {
-  for (const id of mirror.getIds()) {
+async function restoreScrollPositions(doc: Document, mirror: Mirror) {
+  const restores = mirror.getIds().map(async (id) => {
     const node = mirror.getNode(id);
 
     if (!isElement(node) || node === doc.documentElement || node === doc.body) {
-      continue;
+      return;
     }
 
     const meta = mirror.getMeta(node);
 
     if (meta?.type !== NodeType.Element) {
-      continue;
+      return;
     }
 
     const { rr_scrollLeft, rr_scrollTop } = meta.attributes;
+
+    if (typeof rr_scrollLeft !== "number" && typeof rr_scrollTop !== "number") {
+      return;
+    }
+
+    // Images without explicit dimensions change the size of the scrollable content once loaded
+    await waitForImages(node);
 
     if (typeof rr_scrollLeft === "number") {
       node.scrollLeft = rr_scrollLeft;
@@ -179,7 +186,26 @@ function restoreScrollPositions(doc: Document, mirror: Mirror) {
     if (typeof rr_scrollTop === "number") {
       node.scrollTop = rr_scrollTop;
     }
-  }
+  });
+
+  await Promise.all(restores);
+}
+
+function waitForImages(element: Element) {
+  const pending = Array.from(element.querySelectorAll("img")).filter(
+    // Lazy images outside of the scrolled area would not load until they are scrolled into view
+    (img) => !img.complete && img.loading !== "lazy",
+  );
+
+  return Promise.all(
+    pending.map(
+      (img) =>
+        new Promise((resolve) => {
+          img.addEventListener("load", resolve, { once: true });
+          img.addEventListener("error", resolve, { once: true });
+        }),
+    ),
+  );
 }
 
 function createAfterAppend(snapshot: serializedNodeWithId, mirror: Mirror) {

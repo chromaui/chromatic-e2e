@@ -129,6 +129,9 @@ export function createCommands(options: ResolvedOptions) {
             options.assetDomains,
             contextOptions?.httpCredentials,
             new URL(context.page.url()),
+            // Mock Service Worker is commonly used in browser mode.
+            // This also enables the `Network` domain that NetworkIdleTracker relies on.
+            { captureServiceWorkerResponses: true },
           );
 
           resourceArchivers.set(context.sessionId, resourceArchiver);

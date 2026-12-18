@@ -22,12 +22,14 @@ export class NetworkIdleTracker {
     return tracker;
   }
 
+  /**
+   * Only listens to events. The `Network` domain is enabled and disabled by `ResourceArchiver`
+   * on the same CDP session, so that it controls the buffer sizes for the response bodies it reads.
+   */
   async watch() {
     this.cdp.on("Network.requestWillBeSent", this.onRequest);
     this.cdp.on("Network.loadingFinished", this.onComplete);
     this.cdp.on("Network.loadingFailed", this.onComplete);
-
-    await this.cdp.send("Network.enable");
   }
 
   async unwatch() {
@@ -38,7 +40,6 @@ export class NetworkIdleTracker {
     this.clearTimer();
     this.pending.clear();
     this.idleResolvers.splice(0).forEach((fn) => fn());
-    await this.cdp.send("Network.disable");
   }
 
   waitForIdle(rejectTimeout: number): Promise<void> {

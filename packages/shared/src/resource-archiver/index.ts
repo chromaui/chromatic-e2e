@@ -57,14 +57,21 @@ export class ResourceArchiver {
    */
   private pendingRequests = new Set<Protocol.Fetch.requestPausedPayload["requestId"]>();
 
+  private serviceWorkerArchiver?: ServiceWorkerArchiver;
+
   constructor(
     cdpClient: CDPClient,
     allowedDomains?: string[],
     httpCredentials?: HttpCredentials,
     firstUrl?: URL,
+    options?: { captureServiceWorkerResponses?: boolean },
   ) {
     this.client = cdpClient;
     this.httpCredentials = httpCredentials;
+
+    if (options?.captureServiceWorkerResponses) {
+      this.serviceWorkerArchiver = new ServiceWorkerArchiver(cdpClient, this);
+    }
 
     // Initialize firstUrl when it's provided before any navigation happens.
     // In test runners like Vitest, archiver is started during test run, when runner has already page open.
@@ -85,6 +92,7 @@ export class ResourceArchiver {
     this.client.on("Fetch.requestPaused", this.requestPaused);
     this.client.on("Fetch.authRequired", this.authRequired);
     await this.client.send("Fetch.enable", { handleAuthRequests: true });
+    await this.serviceWorkerArchiver?.watch();
   }
 
   async unwatch() {
@@ -92,10 +100,25 @@ export class ResourceArchiver {
     this.client.off?.("Fetch.authRequired", this.authRequired);
     await this.client.send("Fetch.disable");
     this.pendingRequests.clear();
+    await this.serviceWorkerArchiver?.unwatch();
   }
 
   getPendingRequestsCount() {
     return this.pendingRequests.size;
+  }
+
+  /**
+   * Whether response of given URL should be archived.
+   * The first URL is assumed to be the page itself, which isn't archived.
+   */
+  shouldArchive(requestUrl: URL) {
+    this.firstUrl ??= requestUrl;
+
+    const isRequestFromAllowedDomain =
+      requestUrl.origin === this.firstUrl.origin || this.assetDomains.includes(requestUrl.origin);
+    const isFirstRequest = requestUrl.toString() === this.firstUrl.toString();
+
+    return isRequestFromAllowedDomain && !isFirstRequest;
   }
 
   async clientSend<T extends keyof Protocol.CommandParameters>(
@@ -251,5 +274,127 @@ export class ResourceArchiver {
     }
 
     await this.clientSend(request, "Fetch.continueRequest", { requestId });
+  }
+}
+
+/**
+ * Requests that a service worker responds to (e.g. Mock Service Worker) never pause in the `Fetch` domain of the page.
+ * They are tracked with the `Network` domain instead, and their bodies are read once loaded.
+ * Browser-level CDP sessions (Cypress) don't have the `Network` domain.
+ */
+class ServiceWorkerArchiver {
+  private requests = new Map<
+    Protocol.Network.RequestId,
+    { request: Protocol.Network.Request; response?: Protocol.Network.Response }
+  >();
+
+  private pendingBodyReads = new Set<Promise<void>>();
+
+  constructor(
+    private client: CDPClient,
+    private archiver: ResourceArchiver,
+  ) {}
+
+  async watch() {
+    this.client.on("Network.requestWillBeSent", this.onRequestWillBeSent);
+    this.client.on("Network.responseReceived", this.onResponseReceived);
+    this.client.on("Network.loadingFinished", this.onLoadingFinished);
+    this.client.on("Network.loadingFailed", this.onLoadingFailed);
+
+    await this.client.send("Network.enable", {
+      maxResourceBufferSize: 64 * 1024 * 1024,
+      maxTotalBufferSize: 256 * 1024 * 1024,
+    });
+  }
+
+  async unwatch() {
+    this.client.off?.("Network.requestWillBeSent", this.onRequestWillBeSent);
+    this.client.off?.("Network.responseReceived", this.onResponseReceived);
+    this.client.off?.("Network.loadingFinished", this.onLoadingFinished);
+    this.client.off?.("Network.loadingFailed", this.onLoadingFailed);
+    this.requests.clear();
+
+    // Network.disable drops the buffered bodies, so finish reading them first
+    await Promise.all(this.pendingBodyReads);
+    await this.client.send("Network.disable").catch(() => {});
+  }
+
+  private onRequestWillBeSent = ({
+    requestId,
+    request,
+  }: Protocol.Network.requestWillBeSentPayload) => {
+    if (request.method.match(/get/i)) {
+      this.requests.set(requestId, { request });
+    }
+  };
+
+  private onResponseReceived = ({
+    requestId,
+    response,
+  }: Protocol.Network.responseReceivedPayload) => {
+    const entry = this.requests.get(requestId);
+
+    // Responses that didn't come from a service worker are archived in the Fetch domain.
+    // Nothing to archive on 304s. Redirects never get here, they are followed before a response is received.
+    // Check on response instead of on load, as subresources can be requested before the first response has finished loading.
+    if (
+      !entry ||
+      !response.fromServiceWorker ||
+      response.status === 304 ||
+      !this.archiver.shouldArchive(new URL(entry.request.url))
+    ) {
+      this.requests.delete(requestId);
+      return;
+    }
+
+    entry.response = response;
+  };
+
+  private onLoadingFailed = ({ requestId }: Protocol.Network.loadingFailedPayload) => {
+    this.requests.delete(requestId);
+  };
+
+  private onLoadingFinished = ({ requestId }: Protocol.Network.loadingFinishedPayload) => {
+    const entry = this.requests.get(requestId);
+    this.requests.delete(requestId);
+
+    if (!entry?.response) {
+      return;
+    }
+
+    const bodyRead = this.archiveResponse(requestId, entry.request, entry.response);
+    this.pendingBodyReads.add(bodyRead);
+    void bodyRead.finally(() => this.pendingBodyReads.delete(bodyRead));
+  };
+
+  private async archiveResponse(
+    requestId: Protocol.Network.RequestId,
+    request: Protocol.Network.Request,
+    response: Protocol.Network.Response,
+  ) {
+    const result = await this.archiver.clientSend(request, "Network.getResponseBody", {
+      requestId,
+    });
+
+    if (result === null) {
+      return;
+    }
+
+    const contentType =
+      Object.entries(response.headers).find(
+        ([name]) => name.toLowerCase() === "content-type",
+      )?.[1] ?? response.mimeType;
+
+    logger.log("Archiving service worker response", {
+      url: request.url,
+      statusCode: response.status,
+    });
+
+    this.archiver.archive[request.url] = {
+      statusCode: response.status,
+      statusText: response.statusText,
+      body: Buffer.from(result.body, result.base64Encoded ? "base64" : "utf8"),
+      contentType,
+    };
   }
 }

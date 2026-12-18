@@ -1,5 +1,11 @@
 # @chromatic-com/vitest
 
+## 1.1.3
+
+### Patch Changes
+
+- 6586f53: Fix: Restore scroll positions of nested scroll containers in archived snapshots
+
 ## 1.1.2
 
 ### Patch Changes

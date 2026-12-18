@@ -61,6 +61,26 @@
       "tags": ["dev", "test", "manifest"],
       "exportName": "Snapshot #1"
     },
+    "scroll-containers-captures-scroll-position-of-nested-scroll-container-with-image--snapshot-1": {
+      "type": "story",
+      "subtype": "story",
+      "id": "scroll-containers-captures-scroll-position-of-nested-scroll-container-with-image--snapshot-1",
+      "name": "Snapshot #1",
+      "title": "scroll-containers/captures scroll position of nested scroll container with image",
+      "importPath": "./test-results/chromatic-archives/scroll-containers-captures-scroll-position-of-nested-scroll-container-with-image.stories.json",
+      "tags": ["dev", "test", "manifest"],
+      "exportName": "Snapshot #1"
+    },
+    "scroll-containers-captures-scroll-position-of-nested-scroll-container--snapshot-1": {
+      "type": "story",
+      "subtype": "story",
+      "id": "scroll-containers-captures-scroll-position-of-nested-scroll-container--snapshot-1",
+      "name": "Snapshot #1",
+      "title": "scroll-containers/captures scroll position of nested scroll container",
+      "importPath": "./test-results/chromatic-archives/scroll-containers-captures-scroll-position-of-nested-scroll-container.stories.json",
+      "tags": ["dev", "test", "manifest"],
+      "exportName": "Snapshot #1"
+    },
     "snapshot-names-in-test-case-name-あ--snapshot-1": {
       "type": "story",
       "subtype": "story",

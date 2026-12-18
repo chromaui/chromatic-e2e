@@ -155,6 +155,10 @@ app.get("/css-pseudo-states", (req, res) => {
   res.sendFile(path.join(import.meta.dirname, "fixtures/css-pseudo-states.html"));
 });
 
+app.get("/scroll-containers", (req, res) => {
+  res.sendFile(path.join(import.meta.dirname, "fixtures/scroll-containers.html"));
+});
+
 app.get("/constructable-stylesheets/:page", (req, res) => {
   const page = req.params.page.replace(/[^a-zA-Z0-9-]/g, "");
   res.sendFile(path.join(import.meta.dirname, `fixtures/constructable-stylesheets/${page}.html`));

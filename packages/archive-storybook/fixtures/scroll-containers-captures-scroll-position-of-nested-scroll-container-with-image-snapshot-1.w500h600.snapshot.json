@@ -1,0 +1,71 @@
+{
+  "snapshot": {
+    "type": 0,
+    "childNodes": [
+      { "type": 1, "name": "html", "publicId": "", "systemId": "", "id": 2 },
+      {
+        "type": 2,
+        "tagName": "html",
+        "attributes": {},
+        "childNodes": [
+          {
+            "type": 2,
+            "tagName": "head",
+            "attributes": {},
+            "childNodes": [
+              {
+                "type": 2,
+                "tagName": "style",
+                "attributes": {
+                  "_cssText": "body { font-family: sans-serif; padding: 20px; }#pane { width: 280px; height: 160px; overflow: auto; border: 2px solid black; }#pane > img { display: block; }"
+                },
+                "childNodes": [{ "type": 3, "textContent": "", "id": 4 }],
+                "id": 5
+              }
+            ],
+            "id": 6
+          },
+          {
+            "type": 2,
+            "tagName": "body",
+            "attributes": {},
+            "childNodes": [
+              {
+                "type": 2,
+                "tagName": "p",
+                "attributes": {},
+                "childNodes": [
+                  {
+                    "type": 3,
+                    "textContent": "The nested scroll container below should show the green box, not the red one.",
+                    "id": 7
+                  }
+                ],
+                "id": 8
+              },
+              {
+                "type": 2,
+                "tagName": "div",
+                "attributes": { "id": "pane", "rr_scrollLeft": 240, "rr_scrollTop": 600 },
+                "childNodes": [
+                  {
+                    "type": 2,
+                    "tagName": "img",
+                    "attributes": { "src": "/scroll-containers/tall.svg", "alt": "Tall image" },
+                    "childNodes": [],
+                    "id": 9
+                  }
+                ],
+                "id": 10
+              }
+            ],
+            "id": 11
+          }
+        ],
+        "id": 3
+      }
+    ],
+    "id": 1
+  },
+  "pseudoClassIds": { ":hover": [], ":focus": [], ":focus-visible": [], ":active": [] }
+}

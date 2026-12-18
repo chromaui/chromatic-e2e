@@ -182,6 +182,42 @@ test("renders iframe contents", async ({ openStory, page }) => {
     .toBe(true);
 });
 
+// See https://github.com/chromaui/chromatic-e2e/issues/453
+test("restores scroll position of nested scroll container", async ({ openStory, page }) => {
+  await openStory(
+    "scroll-containers-captures-scroll-position-of-nested-scroll-container--snapshot-1",
+  );
+
+  const pane = page.locator("#pane");
+  await pane.waitFor();
+
+  await expect.poll(() => pane.evaluate((el) => [el.scrollLeft, el.scrollTop])).toEqual([240, 600]);
+});
+
+test("restores scroll position of nested scroll container after its images load", async ({
+  openStory,
+  page,
+}) => {
+  // Hold the image until the scroll container is rendered, so its content is still empty
+  let releaseImage = () => {};
+  const imageReleased = new Promise<void>((resolve) => (releaseImage = resolve));
+
+  await page.route("**/scroll-containers/tall.svg", async (route) => {
+    await imageReleased;
+    await route.continue();
+  });
+
+  await openStory(
+    "scroll-containers-captures-scroll-position-of-nested-scroll-container-with-image--snapshot-1",
+  );
+
+  const pane = page.locator("#pane");
+  await pane.waitFor();
+  releaseImage();
+
+  await expect.poll(() => pane.evaluate((el) => [el.scrollLeft, el.scrollTop])).toEqual([240, 600]);
+});
+
 test("renders next story after snapshot with nested base href", async ({ openStory, page }) => {
   await openStory("base-tag-nested-base-href--snapshot-1");
   await page.getByText("Page with nested base href").waitFor();
@@ -210,6 +246,7 @@ test("manager lists stories from index.json", async ({ server, page }) => {
     "archiving-assets",
     "css-pseudo-states",
     "embeds",
+    "scroll-containers",
     "snapshot-names",
     "viewports",
   ]) {
